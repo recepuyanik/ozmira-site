@@ -38,6 +38,7 @@ Status: early prototype, version 0.4.0 (November 2026). Built independently; fir
 - [Ozma decision network demo](https://ozmira.app/ag.html)
 - [Privacy policy](https://ozmira.app/gizlilik.html)
 - [Contact / feedback form](https://ozmira.app/#yaz) · email: destek@ozmira.app
+- Social: [X](https://x.com/OzmiraApp), [Instagram](https://www.instagram.com/ozmira.app/), [YouTube](https://www.youtube.com/@OzmiraApp), [TikTok](https://www.tiktok.com/@ozmiraapp)
 
 ## Honest limits
 - The video on the site is an animation, not a screen recording.
