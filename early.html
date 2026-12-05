@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070A11">
+<title>Early access · OZMIRA</title>
+<meta name="description" content="Ozmira isn't another AI. It's automation that runs the AIs you already use. Join early access.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+  :root { color-scheme: dark; --altin: #C9A85A; --cizgi: #2A3348; --yumusak: #A9B2C3; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: radial-gradient(ellipse at 50% 20%, #121a2b 0%, #070A11 60%);
+    color: #E8ECF4; font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding: 32px 20px;
+  }
+  main { width: 100%; max-width: 480px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-family: "Geist Mono", ui-monospace, Consolas, monospace; letter-spacing: .3em; font-size: 13px; color: #C7CEDB; }
+  .logo img { width: 28px; height: 28px; }
+  .etiket { margin: 36px 0 10px; font-family: "Geist Mono", ui-monospace, Consolas, monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--altin); }
+  h1 { font-size: clamp(28px, 7vw, 36px); line-height: 1.15; font-weight: 600; margin: 0 0 14px; text-wrap: balance; }
+  .alt { color: var(--yumusak); margin: 0 0 28px; }
+  ul.liste { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 10px; }
+  ul.liste li { padding-left: 22px; position: relative; color: #D5DAE4; }
+  ul.liste li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--altin); }
+  form { display: grid; gap: 18px; padding: 22px; border: 1px solid var(--cizgi); border-radius: 16px; background: rgba(15, 21, 34, .7); }
+  label.baslik { display: block; font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+  .not { font-weight: 400; color: #8A94A8; }
+  input[type=email], textarea {
+    width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--cizgi);
+    background: #0B101B; color: #E8ECF4; font: inherit;
+  }
+  textarea { min-height: 84px; resize: vertical; }
+  input:focus-visible, textarea:focus-visible, .secim input:focus-visible + span { outline: 2px solid var(--altin); outline-offset: 2px; }
+  input[aria-invalid=true] { border-color: #ff9d9d; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { font-size: 14px; font-weight: 500; margin-bottom: 8px; padding: 0; }
+  .secimler { display: flex; flex-wrap: wrap; gap: 8px; }
+  .secim { position: relative; }
+  .secim input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .secim span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--cizgi); color: #C7CEDB; font-size: 14px; }
+  .secim input:checked + span { border-color: var(--altin); color: #F3E2B5; background: rgba(201, 168, 90, .12); }
+  button {
+    min-height: 52px; border: 0; border-radius: 12px; background: var(--altin); color: #1A1204;
+    font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+  }
+  button:disabled { opacity: .6; cursor: default; }
+  .durum { min-height: 1.5em; margin: 0; font-size: 14px; color: var(--yumusak); }
+  .durum.ok { color: #9be3b4; } .durum.hata { color: #ff9d9d; }
+  .tuzak { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .kucuk { font-size: 13px; color: #8A94A8; margin: 18px 0 0; }
+  .kucuk a { color: #C7CEDB; }
+  @media (prefers-reduced-motion: no-preference) { button { transition: transform .12s ease; } button:active { transform: scale(.98); } }
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="/" aria-label="OZMIRA home" style="text-decoration:none"><img src="/icon.svg" alt=""><span>OZMIRA</span></a>
+
+  <p class="etiket">Early access</p>
+  <h1>Give Ozmira a task tonight. Review the work in the morning.</h1>
+  <p class="alt">Ozmira isn't another AI. It's automation that runs the AIs you already use, on your own computer, and shows you what they did.</p>
+
+  <ul class="liste">
+    <li>No workflows to build or babysit. You describe the task.</li>
+    <li>ChatGPT, Claude and the rest under one roof, with your data in view.</li>
+    <li>Early members hear the founding-member offer before public launch.</li>
+  </ul>
+
+  <form id="form" novalidate>
+    <div>
+      <label class="baslik" for="eposta">Email</label>
+      <input id="eposta" name="eposta" type="email" maxlength="254" autocomplete="email" inputmode="email" required>
+    </div>
+    <fieldset>
+      <legend>Which AIs do you pay for? <span class="not">(optional)</span></legend>
+      <div class="secimler">
+        <label class="secim"><input type="checkbox" name="ai" value="chatgpt"><span>ChatGPT</span></label>
+        <label class="secim"><input type="checkbox" name="ai" value="claude"><span>Claude</span></label>
+        <label class="secim"><input type="checkbox" name="ai" value="gemini"><span>Gemini</span></label>
+        <label class="secim"><input type="checkbox" name="ai" value="diger"><span>Other</span></label>
+        <label class="secim"><input type="checkbox" name="ai" value="yok"><span>None yet</span></label>
+      </div>
+    </fieldset>
+    <div>
+      <label class="baslik" for="gorev">What would you hand Ozmira tonight? <span class="not">(optional)</span></label>
+      <textarea id="gorev" name="gorev" maxlength="600" placeholder="e.g. research 20 competitors and summarize their pricing"></textarea>
+    </div>
+    <div class="tuzak" aria-hidden="true"><label for="tuzak">Web</label><input id="tuzak" name="tuzak" tabindex="-1" autocomplete="off"></div>
+    <button type="submit" id="gonder">Join early access</button>
+    <p class="durum" id="durum" role="status" aria-live="polite"></p>
+  </form>
+  <p class="kucuk">One email when early access opens, and one with the founding offer. No spam. <a href="/gizlilik.html">Privacy</a></p>
+</main>
+<script>
+// Bekleme listesi: mevcut /api/geri-bildirim Worker'ına "[BEKLEME]" önekiyle gider. Ayrı liste Worker'ı yazılınca adres değişir.
+(function () {
+  var f = document.getElementById('form'), ep = document.getElementById('eposta'), d = document.getElementById('durum'), b = document.getElementById('gonder');
+  var q = new URLSearchParams(location.search), kaynak = (q.get('src') || q.get('utm_source') || 'direkt').replace(/[^a-z0-9_-]/gi, '').slice(0, 24);
+  function yaz(m, s) { d.textContent = m; d.className = 'durum' + (s ? ' ' + s : ''); }
+  ep.addEventListener('input', function () { ep.removeAttribute('aria-invalid'); });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var e1 = ep.value.trim();
+    if (!e1 || !ep.checkValidity()) { ep.setAttribute('aria-invalid', 'true'); ep.focus(); yaz('Enter a valid email.', 'hata'); return; }
+    var ai = [].map.call(f.querySelectorAll('input[name=ai]:checked'), function (x) { return x.value; }).join(',') || '-';
+    var gorev = f.gorev.value.trim().slice(0, 600) || '-';
+    b.disabled = true; yaz('Sending…');
+    fetch('/api/geri-bildirim', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit',
+      body: JSON.stringify({ tur: 'oneri', metin: '[BEKLEME] kaynak=' + kaynak + ' | ai=' + ai + ' | gorev=' + gorev, eposta: e1, dil: 'en', sayfa: '/early', tuzak: f.tuzak.value })
+    }).then(function (r) {
+      if (r.ok) {
+        f.reset(); yaz("You're on the list. We'll email you when early access opens.", 'ok');
+        try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: 'bekleme/' + kaynak, title: 'Bekleme listesi: ' + kaynak, event: true }); } catch (_) {}
+      } else yaz(r.status === 429 ? 'Too many tries. Wait a minute and try again.' : 'Something went wrong. Try again in a moment.', 'hata');
+    }).catch(function () { yaz('Something went wrong. Check your connection and try again.', 'hata'); })
+      .then(function () { b.disabled = false; });
+  });
+})();
+</script>
+<script data-goatcounter="https://ozmira.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
