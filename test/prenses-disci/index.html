@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis Prenses Dişçi</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Diş klinikleri için sesli asistan prototipi. Örnek verilerle çalışan tanıtım sürümü.">
+<meta property="og:title" content="Jarvis Prenses Dişçi">
+<meta property="og:description" content="Diş klinikleri için asistan. Sabah raporunu izle, hazır önerilerle dene.">
+<meta property="og:image" content="https://ozmira.app/test/prenses-disci/kapak.jpg">
+<meta property="og:url" content="https://ozmira.app/test/prenses-disci/">
+<meta property="og:type" content="website">
+<style>@font-face{font-family:"Albert Sans";font-weight:100 900;font-display:swap;src:url(/test/prenses-disci/albert-sans-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:"Albert Sans";font-weight:100 900;font-display:swap;src:url(/test/prenses-disci/albert-sans-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02AF}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0e12);--ink:light-dark(#26121a,#fbeeea);--soft:light-dark(#6d545c,#c9aeb2);--line:light-dark(#eadcdc,#432a31);--tint:light-dark(#fbeeec,#2a171d);
+--gum:light-dark(#ee7a70,#9c3a38);--gumink:light-dark(#2b0c10,#fff3ef);--gumline:light-dark(#c9554d,#c4605a);--steel:light-dark(#0d5568,#7fd0e4);--onsteel:light-dark(#fff,#06222b);--ivory:#fffaf0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:26px;line-height:1.1;font-weight:700}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-weight:600}
+button:active{transform:scale(.98)}button:disabled{opacity:.5;cursor:default}
+.ana{background:var(--steel);color:var(--onsteel);border-color:transparent}
+:focus-visible{outline:3px solid var(--steel);outline-offset:2px}[hidden]{display:none!important}
+small,.not{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px max(2.5vw,16px)}
+header h1{font-size:24px;font-weight:700;line-height:1;margin-right:auto}
+.mod{display:flex;background:var(--tint);border-radius:14px;padding:3px}
+.mod button{border:0;background:none;min-height:44px}
+.mod button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+<header>
+  <h1>Jarvis Prenses Dişçi</h1>
+  <button id="bekleyen" hidden></button><button id="rap-ac" class="ana">Sabah raporu</button>
+  <div class="mod" role="group" aria-label="Kim konuşuyor">
+    <button id="m-klinik" aria-pressed="true">Klinik</button><button id="m-hasta" aria-pressed="false">Hasta hattı</button>
+  </div>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);height:max(620px,calc(100svh - 72px));max-height:880px}
+.agiz{position:relative;background:radial-gradient(circle at 50% 46%,light-dark(#f79d92,#b84b46),var(--gum) 42%,light-dark(#d95f57,#6f2426) 100%);color:var(--gumink);padding:18px max(2.5vw,16px);display:flex;flex-direction:column;gap:10px;overflow:auto}
+.agiz h2{font-size:28px}.agiz p{font-size:15px}
+.uyari{background:var(--gumink);color:var(--gum);padding:8px 12px;border-radius:10px;font-weight:700;font-size:15px}
+:root[data-theme=dark] .uyari{color:#6e1f20}
+#sahne{position:relative;flex:1 1 360px;min-height:330px;margin:-6px max(-2.5vw,-16px);touch-action:pan-y}
+#sahne canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:pointer}
+.no{position:absolute;left:0;top:0;min-height:0;padding:3px 4px;border:0;border-radius:6px;background:none;font-size:13px;line-height:1;font-weight:700;color:var(--gumink);font-variant-numeric:tabular-nums;will-change:transform}
+.no:hover,.no.sec{background:var(--gumink);color:var(--ivory)}:root[data-theme=dark] .no.sec{color:#6e1f20}
+#dur{position:absolute;right:max(2.5vw,16px);top:16px;z-index:2;background:none;border-color:currentColor;font-size:14px;padding:0 12px}
+#hasta-ust{padding-right:120px}#hasta-ust.degis h2{animation:kay .45s cubic-bezier(.2,.8,.2,1)}@keyframes kay{from{transform:translateX(-22px);opacity:0}}
+.uyari{position:relative;overflow:hidden}#hasta-ust.degis .uyari::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#fff8 50%,transparent 70%);animation:parla 1s .35s both}@keyframes parla{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+#sema{flex:1 1 300px;min-height:300px;width:100%}
+.dis{cursor:pointer}.dis .g{fill:var(--ivory);stroke:var(--gumline);stroke-width:1.5}
+.dis .y{fill:none;stroke:#d9c7ae;stroke-width:1.6;stroke-linecap:round}
+.dis text{font-size:13px;font-weight:600;fill:var(--gumink);text-anchor:middle;dominant-baseline:central}
+.dis:hover .g,.dis.sec .g{fill:#fff;stroke:var(--gumink);stroke-width:3}
+.dis:focus-visible{outline:none}.dis:focus-visible .g{stroke:var(--gumink);stroke-width:4}
+.eksik .g{fill:none;stroke-dasharray:4 4;stroke:var(--gumink)}.eksik .y{display:none}
+.gomulu .g{opacity:.5}.kaplama .g{fill:#ffd98f}
+.taslak .g{stroke:var(--gumink);stroke-width:3;stroke-dasharray:3 4}
+.bulgular{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;font-size:14px}
+.bulgular li{border:1px solid currentColor;border-radius:8px;padding:3px 9px}.bulgular .t{border-style:dashed}
+.sohbet{position:relative;display:flex;flex-direction:column;min-height:0}
+#log{flex:1;overflow:auto;padding:18px max(2.5vw,16px);display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.u{align-self:flex-end;max-width:85%;background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:16px 16px 4px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.a{max-width:62ch;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px}
+.is{border:1.5px dashed var(--steel);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.is.bitti{border:1px solid var(--line);color:var(--soft)}.is.acil{border:2px solid var(--gumline)}
+.u.yeni{animation:gel .28s cubic-bezier(.2,.8,.2,1)}@keyframes gel{from{transform:translateY(14px);opacity:0}}
+.is.yeni{animation:ac .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--g,0s)}@keyframes ac{from{clip-path:inset(0 100% 0 0 round 14px)}to{clip-path:inset(0 0 0 0 round 14px)}}
+#akan::after{content:"";display:inline-block;width:9px;height:18px;margin-left:5px;border-radius:3px;background:var(--steel);vertical-align:-3px;animation:yan 1s steps(2) infinite}@keyframes yan{50%{opacity:0}}
+.is p{white-space:pre-wrap;overflow-wrap:anywhere}.is div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.oneri{display:flex;gap:8px;overflow-x:auto;padding:0 max(2.5vw,16px) 10px}.oneri button{flex:none;font-size:14px;font-weight:500;background:var(--tint);border:0}
+form{display:flex;gap:8px;align-items:flex-end;padding:12px max(2.5vw,16px) 6px;border-top:1px solid var(--line)}
+textarea{flex:1;resize:none;height:52px;padding:13px 14px;border:1px solid var(--soft);border-radius:14px;background:var(--bg)}
+#mik{width:52px;height:52px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none}
+#mik.acik{background:var(--gum);color:var(--gumink);animation:nabiz 1.4s infinite}@keyframes nabiz{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--gum) 35%,transparent)}}
+#gonder{height:52px}
+.alt{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;padding:0 max(2.5vw,16px) 8px}.alt label{display:flex;gap:8px;align-items:center;min-height:44px;font-size:14px}.alt input{width:20px;height:20px;accent-color:var(--steel)}
+#durum{font-size:14px;color:var(--soft)}
+@media(max-width:679px){main{display:flex;flex-direction:column;height:auto;max-height:none}.sohbet{height:calc(100svh - 130px);min-height:480px}#sahne{flex:none;height:min(440px,112vw)}.no{font-size:11px;padding:2px}.hek u.kisa{font-size:0}#sema{flex:none;height:auto;aspect-ratio:4/5}#gonder{padding:0 12px}header h1{flex-basis:100%}}
+
+#rapor{position:absolute;inset:0;z-index:3;background:var(--bg);display:flex;flex-direction:column;padding:18px max(2.5vw,16px);gap:14px;overflow:auto}
+#rap-bas{display:flex;justify-content:space-between;align-items:center;gap:12px}#rap-bas h2{font-size:22px}
+#cizgi{display:flex;gap:5px}#cizgi button{flex:1;min-height:28px;padding:0;border:0;background:none}#cizgi i{display:block;height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+#cizgi i::before{content:"";display:block;height:100%;background:var(--steel);transform-origin:left;transform:scaleX(0)}#cizgi .ge i::before,#cizgi .si i::before{transform:none}
+#rapor.oto #cizgi .si i::before{animation:dol var(--sn) linear}#rapor.dur #cizgi .si i::before{animation-play-state:paused}@keyframes dol{from{transform:scaleX(0)}}
+#rap-s{flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px;min-height:min-content}
+#rap-t{font-size:clamp(25px,2.7vw,36px);line-height:1.18;font-weight:600;letter-spacing:-.01em;text-wrap:pretty}
+#rap-t span{display:inline-block;white-space:pre;animation:soz .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k)*42ms)}@keyframes soz{from{transform:translateY(.45em);opacity:0;filter:blur(5px)}}
+.hek{display:grid;gap:6px;margin-bottom:16px}.hek>span{display:flex;justify-content:space-between;font-size:15px}.hek>div{position:relative;height:54px;border-radius:12px;background:var(--tint);overflow:hidden}
+.hek u{position:absolute;top:5px;bottom:5px;border-radius:8px;background:var(--steel);color:var(--onsteel);text-decoration:none;font-size:13px;font-weight:600;padding:5px 6px;overflow:hidden;animation:buyu .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.25s + var(--k)*.12s);transform-origin:left}@keyframes buyu{from{transform:scaleX(0)}}
+.hek em{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(115deg,transparent 0 5px,var(--line) 5px 7px)}
+.saatler{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.dev{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center}.dev b{grid-row:span 2;font-size:clamp(46px,5.4vw,76px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;animation:kay .6s cubic-bezier(.2,.8,.2,1)}.dev span{font-size:18px;font-weight:600}
+.ik{font-size:17px;background:var(--gum);color:var(--gumink);font-weight:700;padding:12px 16px;border-radius:12px;animation:ac .6s .4s cubic-bezier(.2,.8,.2,1) both}
+#rapor .stok i::before{animation:buyu .8s .3s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+.yap{display:grid;gap:8px}.yap button{height:auto;padding:13px 16px;text-align:left;font-weight:600;animation:gel .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.35s + var(--k)*.13s)}.yap small{display:block;font-weight:400}
+#rap-k{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<main>
+  <section class="agiz" aria-label="Hasta ve ağız şeması">
+    <button id="dur" hidden>Durdur</button><div id="hasta-ust"></div><div id="sahne" hidden></div>
+    <svg id="sema" viewBox="0 0 400 500" role="group" aria-label="Ağız şeması, FDI numaraları"></svg>
+    <div id="hasta-alt"></div>
+  </section>
+  <section class="sohbet" aria-label="Jarvis ile konuşma">
+    <div id="rapor" class="oto" hidden role="region" aria-label="Sabah raporu">
+      <div id="rap-bas"><h2>Sabah raporu</h2><button id="rap-x">Kapat</button></div>
+      <div id="cizgi"></div><div id="rap-s"><p id="rap-t"></p><div id="rap-v"></div></div>
+      <div id="rap-k"><button id="rap-ses" class="ana" hidden>Sesli anlat</button><button id="rap-g">Önceki</button><button id="rap-d">Duraklat</button><button id="rap-i">Sonraki</button><button id="rap-c">Metni kopyala</button></div>
+    </div>
+    <div id="log" aria-live="polite" tabindex="0"></div>
+    <div class="oneri" id="oneri"></div>
+    <form id="form">
+      <button type="button" id="mik" class="ana" aria-label="Konuşmaya başla" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <textarea id="girdi" aria-label="Jarvis'e yaz" placeholder="36 distalde çürük var, işle"></textarea>
+      <button id="gonder" class="ana">Gönder</button>
+    </form>
+    <div class="alt"><label id="ses-l" hidden><input type="checkbox" id="ses">Yanıtları sesli oku</label><span id="demo" class="not" hidden>Demo: yanıtlar hazır kurallardan geliyor, yapay zekâ bağlı değil.</span><span id="durum" role="status"></span></div>
+  </section>
+</main>
+
+<style>
+.bant{padding:clamp(28px,4vw,56px) max(2.5vw,16px)}
+.gun{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px;max-width:1240px;margin:auto}
+.bas{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.r{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:9px 0}
+.r b.s{font-size:19px;font-variant-numeric:tabular-nums}.r .ad{border:0;background:none;padding:0;min-height:0;text-align:left;font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.r small{display:block}.r .d{font-size:14px;padding:0 12px}.r .d.geldi{background:var(--steel);color:var(--onsteel)}.r .d.gelmedi{background:var(--gum);color:var(--gumink)}
+.stok{display:grid;gap:14px;margin-top:4px}.stok i{display:block;height:10px;border-radius:5px;background:var(--tint);overflow:hidden;margin-top:5px}.stok i::before{content:"";display:block;height:100%;width:var(--w);background:var(--steel)}.stok .az i::before{background:var(--gum)}
+.stok span{display:flex;justify-content:space-between;gap:10px}
+.sinir{background:var(--ink);color:var(--bg)}.sinir>div{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 36px}
+.sinir h2{grid-column:1/-1}.sinir h3{font-size:18px;margin-bottom:4px}.sinir p{font-size:16px;opacity:.86}
+@media(max-width:679px){.gun,.sinir>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="bant"><div class="gun">
+  <section><div class="bas"><h2 id="gun-b"></h2><button id="sifirla">Örneği sıfırla</button></div><div id="takvim"></div><p class="not" style="margin-top:12px">Klinik, hastalar ve kayıtlar örnektir. Gerçek hasta bilgisi girme.</p></section>
+  <section><div class="bas"><h2>Stok ve laboratuvar</h2></div><div class="stok" id="stok"></div><div id="lab" style="margin-top:18px"></div></section>
+</div></div>
+<section class="bant sinir"><div>
+  <h2>Jarvis'in geçemediği sınırlar</h2>
+  <div><h3>Onaysız iş yapmaz</h3><p>Bulgu, randevu ve mesaj önce taslak olur. Hekim ya da ön büro onaylamadan kayda geçmez.</p></div>
+  <div><h3>Teşhis koymaz, ilaç yazmaz</h3><p>Söyleneni kaydeder, kayıttaki uyarıyı hatırlatır. Klinik karar hekimindir.</p></div>
+  <div><h3>Hasta hattı kayıt göremez</h3><p>O modda hasta dosyasına erişen araç hiç yüklenmez. Yalnızca boş saatlere bakar ve talep iletir.</p></div>
+</div></section>
+
+<script src="/test/prenses-disci/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const gunEk=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)},yerel=t=>new Date(t+'T12:00');
+const gunAd=t=>yerel(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});
+const dk=s=>{const[a,b]=s.split(':').map(Number);return a*60+b},sa=m=>p2(m/60|0)+':'+p2(m%60);
+const DURUM={curuk:'çürük',dolgu:'dolgu',kanal:'kanal tedavisi',kaplama:'kaplama',implant:'implant',eksik:'eksik',gomulu:'gömülü',cekim:'çekim planı',diger:'not'};
+const HEKIM=['Dr. Elif Arı','Dr. Can Soylu'];
+const DISLER=[1,2,3,4].flatMap(q=>[1,2,3,4,5,6,7,8].map(n=>q*10+n));
+
+const ornek=()=>({gun:iso(new Date()),secili:'h1',dis:null,sayac:20,
+ hastalar:[
+  {id:'h1',ad:'Ayşe Demir',yas:34,dil:'Türkçe',uyari:'Penisilin alerjisi',dis:{36:['curuk','distal'],46:['dolgu','okluzal kompozit'],26:['kanal','2024'],18:['eksik','']},not:'Sol alt soğuk hassasiyeti.'},
+  {id:'h2',ad:'Mehmet Kaya',yas:58,dil:'Türkçe',uyari:'Kan sulandırıcı kullanıyor (varfarin)',dis:{16:['implant',''],47:['eksik',''],46:['cekim','kök kırığı'],25:['kaplama','']},not:'Çekim öncesi hekimiyle INR görüşülecek.'},
+  {id:'h3',ad:'James Miller',yas:45,dil:'İngilizce',uyari:'',dis:{13:['kaplama','geçici'],12:['kaplama','geçici'],11:['kaplama','geçici'],21:['kaplama','geçici'],22:['kaplama','geçici'],23:['kaplama','geçici']},not:'Yurt dışından geldi, üç gün sonra dönüyor.'},
+  {id:'h4',ad:'Zeynep Aksoy',yas:27,dil:'Türkçe',uyari:'',dis:{38:['gomulu',''],48:['gomulu','']},not:'20 yaş dişleri için panoramik çekildi.'},
+  {id:'h5',ad:'Ali Yıldız',yas:41,dil:'Türkçe',uyari:'Lateks alerjisi',dis:{37:['dolgu',''],15:['curuk','mezial']},not:'Son randevusuna gelmedi.'}],
+ randevular:[
+  ['h1','09:30',45,'Dolgu, 36',0,0],['h3','10:00',90,'Kaplama provası, 13-23',1,0],['h4','11:00',30,'20 yaş konsültasyonu',0,0],['h2','14:00',60,'Çekim, 46',0,0],['h5','15:30',45,'Dolgu, 15',1,0],['h4','16:30',30,'Diş taşı temizliği',0,0],
+  ['h3','11:00',90,'Kaplama simantasyonu, 13-23',1,1],['h2','15:00',20,'Dikiş kontrolü',0,2]
+ ].map((r,i)=>({id:'r'+i,hasta:r[0],saat:r[1],sure:r[2],islem:r[3],hekim:HEKIM[r[4]],tarih:gunEk(r[5]),durum:''})),
+ stok:[['Kompozit A2',3,20,5],['Artikain ampul',46,100,30],['Nitril eldiven M (kutu)',4,12,4],['İmplant 4.1 mm',2,8,3]],
+ lab:[['James Miller','6 zirkonyum kaplama','bugün teslim'],['Mehmet Kaya','25 metal destekli kaplama','yarın teslim']],
+ log:{klinik:[],hasta:[]}});
+let S,mod='klinik',mesgul=false,gecmis=[];
+const KEY='jarvis-klinik-1';
+try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(!S||S.gun!==iso(new Date()))S=ornek();
+const sakla=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const H=id=>S.hastalar.find(h=>h.id===id);
+const bul=ad=>{const q=String(ad||'').toLocaleLowerCase('tr').trim();if(!q)throw Error('Hasta adı gerekli');const b=S.hastalar.filter(h=>h.ad.toLocaleLowerCase('tr').includes(q));if(b.length!==1)throw Error(b.length?'Birden çok hasta eşleşti: '+b.map(h=>h.ad).join(', '):'Hasta bulunamadı: '+ad);return b[0]};
+const rAd=r=>r.hastaAd||H(r.hasta)?.ad||'';
+const isler=()=>S.log.klinik.filter(m=>m.r==='is'&&m.d==='bekliyor');
+
+const cakisma=(t,s,sure,hek,haric)=>S.randevular.find(r=>r.id!==haric&&r.tarih===t&&r.hekim===hek&&r.durum!=='iptal'&&dk(s)<dk(r.saat)+r.sure&&dk(r.saat)<dk(s)+sure);
+function saatKontrol(t,s,sure,hek,haric){
+ if(!/^\d{4}-\d\d-\d\d$/.test(t)||!/^\d\d:\d\d$/.test(s))throw Error('tarih YYYY-MM-DD, saat HH:MM olmalı');
+ if(!HEKIM.includes(hek))throw Error('Hekim şunlardan biri olmalı: '+HEKIM.join(', '));
+ if(!(sure>=10&&sure<=240))throw Error('Süre 10-240 dakika olmalı');
+ const b=dk(s),e=b+sure,n=new Date();
+ if(yerel(t).getDay()===0)throw Error('Klinik pazar kapalı');
+ if(b<540||e>1080||(b<840&&e>780))throw Error('Çalışma saatleri 09:00-13:00 ve 14:00-18:00');
+ if(t<iso(n)||(t===iso(n)&&b<n.getHours()*60+n.getMinutes()))throw Error('Bu saat geçti');
+ const c=cakisma(t,s,sure,hek,haric);if(c)throw Error(hek+' o saatte dolu ('+c.saat+', '+c.sure+' dk)');
+}
+function bosluk({tarih,sure=30,hekim}){
+ const cik=[];
+ for(const h of HEKIM.filter(x=>!hekim||x===hekim)){let n=0;for(let m=540;m<1080&&n<5;m+=30){try{saatKontrol(tarih,sa(m),+sure,h);cik.push({hekim:h,saat:sa(m)});n++}catch{}}}
+ return cik.length?{tarih,gun:gunAd(tarih),bos:cik}:{tarih,bos:[],not:'O gün uygun boşluk yok, başka gün dene'};
+}
+function isEkle(o){const m={r:'is',id:'i'+S.sayac++,d:'bekliyor',...o};S.log.klinik.push(m);return m}
+
+const str={type:'string'},num={type:'number'},sema=(p,req)=>({type:'object',properties:p,required:req||Object.keys(p)});
+const tBos={name:'bosluk_bul',description:'Belirli bir günde hekimlerin boş saatlerini verir.',inputSchema:sema({tarih:{...str,description:'YYYY-MM-DD'},sure:num,hekim:{...str,enum:HEKIM}},['tarih','sure']),execute:bosluk};
+const ARAC={
+klinik:[tBos,
+ {name:'hasta_ac',description:'Hastayı ada göre bulur, şemasını ekranda açar ve kaydını döndürür.',inputSchema:sema({ad:str}),execute:({ad})=>{const h=bul(ad);S.secili=h.id;S.dis=null;ciz();return{...h,randevular:S.randevular.filter(r=>r.hasta===h.id)}}},
+ {name:'takvim_oku',description:'Bir günün randevularını listeler.',inputSchema:sema({tarih:{...str,description:'YYYY-MM-DD'}}),execute:({tarih})=>S.randevular.filter(r=>r.tarih===tarih).map(r=>({id:r.id,saat:r.saat,sure:r.sure,hasta:rAd(r),islem:r.islem,hekim:r.hekim,durum:r.durum}))},
+ {name:'dis_bulgusu',description:'Diş şemasına bulgu taslağı ekler. Her diş için bir kez çağır. Hekim onaylayınca kayda geçer.',inputSchema:sema({hasta:str,dis:{...num,description:'FDI numarası 11-48'},durum:{...str,enum:Object.keys(DURUM)},detay:{...str,description:'yüzey ve ayrıntı'}},['hasta','dis','durum']),execute:({hasta,dis,durum,detay=''})=>{const h=bul(hasta);if(!DISLER.includes(+dis))throw Error('Geçersiz FDI diş numarası: '+dis);if(!DURUM[durum])throw Error('Geçersiz durum');S.secili=h.id;isEkle({tur:'dis',hasta:h.id,dis:+dis,durum,detay});ciz();return{taslak:true,uyari:h.uyari||undefined}}},
+ {name:'muayene_notu',description:'Hekimin söylediklerinden düzenli muayene notu taslağı oluşturur.',inputSchema:sema({hasta:str,metin:str}),execute:({hasta,metin})=>{const h=bul(hasta);isEkle({tur:'not',hasta:h.id,metin});return{taslak:true}}},
+ {name:'randevu',description:'Randevu oluşturma, taşıma ya da iptal taslağı hazırlar. Taşıma ve iptalde randevu_id gerekir (takvim_oku verir).',inputSchema:sema({eylem:{...str,enum:['olustur','tasi','iptal']},randevu_id:str,hasta:str,tarih:str,saat:str,sure:num,hekim:{...str,enum:HEKIM},islem:str},['eylem']),execute:g=>{
+   if(g.eylem==='olustur'){const h=bul(g.hasta);saatKontrol(g.tarih,g.saat,+g.sure,g.hekim);isEkle({tur:'randevu',eylem:'olustur',hasta:h.id,tarih:g.tarih,saat:g.saat,sure:+g.sure,hekim:g.hekim,islem:g.islem||'Muayene'});return{taslak:true}}
+   const r=S.randevular.find(x=>x.id===g.randevu_id);if(!r)throw Error('randevu_id bulunamadı');
+   if(g.eylem==='iptal'){isEkle({tur:'randevu',eylem:'iptal',rid:r.id});return{taslak:true}}
+   const t=g.tarih||r.tarih,hek=g.hekim||r.hekim,sure=+g.sure||r.sure;saatKontrol(t,g.saat,sure,hek,r.id);isEkle({tur:'randevu',eylem:'tasi',rid:r.id,tarih:t,saat:g.saat,sure,hekim:hek});return{taslak:true}}},
+ {name:'mesaj_taslagi',description:'Hastaya gidecek mesajın taslağını hazırlar. Hastanın dilinde yaz. Gönderim yoktur; onaydan sonra kopyalanır.',inputSchema:sema({hasta:str,metin:str}),execute:({hasta,metin})=>{const h=bul(hasta);isEkle({tur:'mesaj',hasta:h.id,metin});return{taslak:true}}},
+ {name:'stok_ve_lab',description:'Stok miktarlarını ve laboratuvar işlerini verir.',inputSchema:sema({}),execute:()=>({stok:S.stok.map(s=>({urun:s[0],kalan:s[1],alt_sinir:s[3]})),lab:S.lab})}],
+hasta:[tBos,
+ {name:'randevu_talebi',description:'Arayanın randevu talebini ön büroya iletir. Klinik onaylayınca kesinleşir.',inputSchema:sema({ad:str,telefon:str,tarih:str,saat:str,sure:num,hekim:{...str,enum:HEKIM},sebep:str}),execute:g=>{saatKontrol(g.tarih,g.saat,+g.sure,g.hekim);isEkle({tur:'randevu',eylem:'olustur',hastaAd:g.ad,tel:g.telefon,tarih:g.tarih,saat:g.saat,sure:+g.sure,hekim:g.hekim,islem:g.sebep,hat:true});return{iletildi:true}}},
+ {name:'insana_aktar',description:'Acil durumu ya da cevaplanamayan soruyu klinikteki bir insana iletir.',inputSchema:sema({ozet:str,acil:{type:'boolean'}}),execute:({ozet,acil})=>{isEkle({tur:'aktar',metin:ozet,acil:!!acil});return{iletildi:true}}}]};
+
+const ortak=()=>`Bugün ${gunAd(S.gun)} (${S.gun}), saat ${new Date().toTimeString().slice(0,5)}. Hekimler: ${HEKIM.join(', ')}. Klinik pazar kapalı; 09:00-13:00 ve 14:00-18:00 açık. Yanıtın sesli okunabilir: en çok üç kısa cümle, düz metin, markdown ve emoji yok.`;
+const kural=()=>mod==='klinik'?`Sen Jarvis'sin, Prenses Dişçi adlı diş kliniğinin asistanısın. Hekim ve ön büroyla konuşuyorsun. Sakin, kısa ve ciddi konuş; konuşanın dilinde yanıtla.
+${ortak()}
+Kurallar:
+- Kayıt değiştiren her araç yalnızca taslak üretir. "Taslağı hazırladım, onayını bekliyor" de; yapıldı ya da gönderildi deme.
+- Söylenmeyen bulguyu ekleme. Diş numarası ya da hasta belirsizse sor. Hasta söylenmediyse ekranda açık olan hastadır.
+- Teşhis koyma, ilaç ya da doz önerme. Hekim ilaç adı söylerse ve kayıttaki uyarıyla ilgiliyse uyarıyı açıkça hatırlat, kararı hekime bırak.
+- Konuşma tanıma hataları olabilir; "otuz altı", "3 6" gibi ifadeler FDI diş numarasıdır.
+- Bilgiyi araçlardan al, uydurma.
+Ekranda açık hasta: ${H(S.secili).ad}${H(S.secili).uyari?' (uyarı: '+H(S.secili).uyari+')':''}.${S.dis?' Seçili diş: '+S.dis+'.':''}
+Bekleyen taslaklar: ${isler().map(m=>baslik(m)).join('; ')||'yok'}.`
+:`Sen Prenses Dişçi adlı diş kliniğinin telefon ve mesaj hattındaki asistan Jarvis'sin. Karşındaki bir hasta ya da hasta adayı. Yapay zekâ asistanı olduğunu ilk yanıtında söyle, sorulursa asla insan olduğunu iddia etme. Karşındakinin dilinde, sıcak ve kısa konuş.
+${ortak()}
+Kurallar:
+- Hasta kayıtlarını göremezsin; başka hastalar hakkında hiçbir şey söyleme.
+- Teşhis koyma, ilaç ya da doz önerme, sonuç garantisi verme. Fiyatın muayeneden sonra netleştiğini söyle.
+- Nefes ya da yutma güçlüğü, hızla büyüyen yüz şişliği, durmayan kanama ya da ağır yüz travmasında önce hemen 112'yi aramasını ya da acile gitmesini söyle, sonra insana_aktar ile acil ilet.
+- Yerinden çıkmış kalıcı dişte hemen kliniğe ya da acile gelmesini, dişi süt içinde taşımasını söyle ve acil ilet.
+- Randevu için ad, telefon, sebep ve uygun gün iste; boş saatleri bosluk_bul ile bul, sonra randevu_talebi gönder. Talebin klinik onayıyla kesinleşeceğini söyle.`;
+
+const baslik=m=>{
+ if(m.tur==='dis')return`${H(m.hasta).ad}: ${m.dis} numara, ${DURUM[m.durum]}${m.detay?', '+m.detay:''}`;
+ if(m.tur==='not')return`${H(m.hasta).ad}: muayene notu`;
+ if(m.tur==='mesaj')return`${H(m.hasta).ad} için mesaj`;
+ if(m.tur==='aktar')return m.acil?'Hasta hattından acil':'Hasta hattından soru';
+ const z=`${m.tarih?gunAd(m.tarih):''} ${m.saat||''}`;
+ if(m.eylem==='olustur')return`${m.hat?'Hasta hattı talebi: ':'Yeni randevu: '}${m.hastaAd||H(m.hasta).ad}, ${z}`;
+ const r=S.randevular.find(x=>x.id===m.rid);return m.eylem==='iptal'?`İptal: ${rAd(r)}, ${gunAd(r.tarih)} ${r.saat}`:`Taşı: ${rAd(r)}, ${z}`};
+const ayrinti=m=>m.metin||(m.tur==='randevu'&&m.eylem!=='iptal'?[m.islem,m.sure+' dk',m.hekim,m.tel].filter(Boolean).join(', '):'');
+
+function onayla(id){
+ const m=S.log.klinik.find(x=>x.id===id),once={id,v:JSON.stringify([S.hastalar,S.randevular])};
+ try{
+  if(m.tur==='dis')H(m.hasta).dis[m.dis]=[m.durum,m.detay];
+  if(m.tur==='not')H(m.hasta).not=m.metin;
+  if(m.tur==='randevu'){const r=S.randevular.find(x=>x.id===m.rid);
+   if(m.eylem==='iptal')r.durum='iptal';
+   else{saatKontrol(m.tarih,m.saat,m.sure,m.hekim,m.rid);const y={tarih:m.tarih,saat:m.saat,sure:m.sure,hekim:m.hekim};
+    if(r)Object.assign(r,y);else S.randevular.push({id:'r'+S.sayac++,hasta:m.hasta,hastaAd:m.hastaAd,islem:m.islem,durum:'',...y})}}
+  m.d='onaylandi';gecmis.push(once);durum('Onaylandı.');
+ }catch(e){durum('Onaylanamadı: '+e.message)}
+ ciz()}
+const durum=t=>{$('durum').textContent=t};
+
+/* ağız şeması */
+const NS='http://www.w3.org/2000/svg',GEN=[34,26,30,31,31,42,41,37],yol=(d)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);return p};
+const YER={};
+for(const[ust,sol,sag,d]of[[1,1,2,'M52 236C44 60 120 34 200 34S356 60 348 236'],[0,4,3,'M52 264C44 440 120 466 200 466S356 440 348 264']]){
+ const p=yol(d),L=p.getTotalLength(),sira=[8,7,6,5,4,3,2,1].map(n=>sol*10+n).concat([1,2,3,4,5,6,7,8].map(n=>sag*10+n)),top=sira.reduce((a,n)=>a+GEN[n%10-1],0);let k=0;
+ for(const n of sira){const g=GEN[n%10-1]*L/top,o=k+g/2;k+=g;const a=p.getPointAtLength(o-1),b=p.getPointAtLength(o+1),c=p.getPointAtLength(o),ac=Math.atan2(b.y-a.y,b.x-a.x),y=ust?1:-1;
+  YER[n]={x:c.x,y:c.y,g:g-3,a:ac*180/Math.PI,tx:c.x-Math.sin(ac)*33*y,ty:c.y+Math.cos(ac)*33*y}}
+}
+function disCiz(n,b,t){const o=YER[n],k=n%10,w=o.g/2,h=k>5?19:k>3?16:k===3?15:12,d=t?t.durum:b?.[0];
+ const yiv=k>5?`M${-w*.55} 0H${w*.55}M0 ${-h*.55}V${h*.55}`:k>3?`M${-w*.45} 0H${w*.45}`:`M${-w*.5} ${h*.2}Q0 ${-h*.2} ${w*.5} ${h*.2}`;
+ const isaret={curuk:'<circle r="6" cx="4" fill="#3a1d12"/>',dolgu:'<rect x="-7" y="-6" width="14" height="12" rx="4" fill="#5f8fa8"/>',kanal:'<path d="M0-10V10" stroke="#c2262e" stroke-width="4" stroke-linecap="round"/>',implant:'<path d="M-6-8H6M-6-2H6M-5 4H5M0-11V11" stroke="#475a66" stroke-width="3"/>',cekim:'<path d="M-8-8L8 8M8-8L-8 8" stroke="#c2262e" stroke-width="3.5" stroke-linecap="round"/>',diger:'<circle r="4" fill="#0d5568"/>'}[d]||'';
+ return`<g class="dis ${d||''} ${t?'taslak':''} ${S.dis===n?'sec':''}" data-n="${n}" tabindex="0" role="button" aria-label="${n} numara${d?', '+DURUM[d]:''}${t?', taslak':''}"><g transform="translate(${o.x} ${o.y}) rotate(${o.a})"><rect class="g" x="${-w}" y="${-h}" width="${w*2}" height="${h*2}" rx="${Math.min(w,h)*.62}"/><path class="y" d="${yiv}"/>${isaret}</g><text x="${o.tx}" y="${o.ty}">${n}</text></g>`}
+
+const ONERI={klinik:['Bugün nasıl görünüyor?','46 okluzal dolgu düşmüş, işle','Mehmet Kaya için dikkat etmem gereken var mı?','James’e yarınki randevu için hatırlatma yaz','Zeynep’i yarın uygun bir saate taşı'],
+hasta:['Yarın için randevu alabilir miyim?','Hi, how much are veneers?','Çekimden sonra kanama durmuyor','Diş taşı temizliği ne kadar sürer?']};
+function karsilama(){
+ if(mod==='hasta')return'Merhaba, ben Prenses Dişçi’nin yapay zekâ asistanı Jarvis. Randevu ya da bir soru için buradayım.';
+ const b=S.randevular.filter(r=>r.tarih===S.gun&&r.durum!=='iptal'),u=[...new Set(b.map(r=>r.hasta))].map(H).filter(h=>h?.uyari),az=S.stok.filter(s=>s[1]<s[3]);
+ return`Bugün ${b.length} randevu var, ilki ${b.map(r=>r.saat).sort()[0]}. Dikkat: ${u.map(h=>h.ad+', '+h.uyari.toLocaleLowerCase('tr')).join('; ')}. Alt sınırın altındaki stok: ${az.map(s=>s[0]).join(', ')}.`}
+
+let akan='',hal='bos',uc=null,gorulen={klinik:0,hasta:0},sonHasta='';
+function ciz(){
+ sakla();const h=H(S.secili),kl=mod==='klinik',tas=isler().filter(m=>m.tur==='dis'&&m.hasta===h.id);
+ $('m-klinik').setAttribute('aria-pressed',kl);$('m-hasta').setAttribute('aria-pressed',!kl);
+ const n=isler().length;$('bekleyen').hidden=!n;$('bekleyen').textContent=n+' onay bekliyor';
+ $('sema').toggleAttribute('hidden',!kl||!!uc);$('sahne').hidden=!uc;$('girdi').placeholder=kl?'36 distalde çürük var, işle':'Hasta gibi yaz';
+ if(kl){
+  $('hasta-ust').innerHTML=`<h2>${esc(h.ad)}</h2><p>${h.yas} yaşında, ${esc(h.dil)} konuşuyor</p>${h.uyari?`<p class="uyari" style="margin-top:8px">${esc(h.uyari)}</p>`:''}`;
+  if(sonHasta!==h.id){const u=$('hasta-ust');u.classList.remove('degis');void u.offsetWidth;u.classList.add('degis');sonHasta=h.id;uc?.tara()}
+  if(!uc)$('sema').innerHTML=DISLER.map(d=>disCiz(d,h.dis[d],tas.findLast(m=>m.dis===d))).join('');
+  $('hasta-alt').innerHTML=`<ul class="bulgular">${Object.entries(h.dis).map(([d,b])=>`<li>${d} ${DURUM[b[0]]}${b[1]?', '+esc(b[1]):''}</li>`).join('')}${tas.map(m=>`<li class="t">${m.dis} ${DURUM[m.durum]}, taslak</li>`).join('')}</ul><p style="margin-top:8px;white-space:pre-wrap">${esc(h.not)}</p>`;
+ }else{
+  $('hasta-ust').innerHTML='<h2>Hastanın gördüğü taraf</h2><p style="margin-top:8px;max-width:44ch">Burada sen hastasın. Jarvis dosyaları göremez, boş saatlere bakar ve talebi kliniğe bırakır.</p>';
+  const g=S.log.klinik.filter(m=>m.hat||m.tur==='aktar');
+  $('hasta-alt').innerHTML='<h2 style="font-size:20px;margin:18px 0 8px">Kliniğe düşenler</h2>'+(g.length?`<ul class="bulgular" style="display:grid;font-size:15px">${g.map(m=>`<li>${esc(baslik(m))}<br>${esc(ayrinti(m))}</li>`).join('')}</ul>`:'<p>Henüz talep yok. Sağdan bir randevu iste, burada belirsin.</p>');
+ }
+ uc?.guncelle(h,tas,kl);
+ const L=S.log[mod];if(!L.length)L.push({r:'a',t:karsilama()});
+ $('log').innerHTML=L.map((m,i)=>m.r!=='is'?`<div class="${m.r} ${i>=gorulen[mod]?'yeni':''}">${esc(m.t)}</div>`:`<div style="--g:${Math.max(0,i-gorulen[mod])*.12}s" class="is ${i>=gorulen[mod]?'yeni':''} ${m.d!=='bekliyor'?'bitti':m.acil?'acil':''}" ${m.d==='bekliyor'?'data-bek':''}><b>${esc(baslik(m))}</b>${ayrinti(m)?`<p>${esc(ayrinti(m))}</p>`:''}<div>${m.d==='bekliyor'?(m.tur==='aktar'?`<button class="ana" data-on="${m.id}">Gördüm</button>`:`<button class="ana" data-on="${m.id}">Onayla</button><button data-ret="${m.id}">Vazgeç</button>`):`<span>${m.d==='onaylandi'?(m.tur==='mesaj'?'Onaylandı, gönderilmedi':'Onaylandı'):'Vazgeçildi'}</span>${m.tur==='mesaj'&&m.d==='onaylandi'?`<button data-kop="${m.id}">Metni kopyala</button>`:''}`}</div></div>`).join('')+(mesgul?`<div class="a" id="akan">${esc(akan||'Bakıyorum...')}</div>`:'')
+  +(kl&&gecmis.length&&!mesgul?'<div><button id="geri">Son onayı geri al</button></div>':'');
+ gorulen[mod]=L.length;$('log').scrollTop=1e6;
+ $('oneri').innerHTML=ONERI[mod].map(o=>`<button type="button">${esc(o)}</button>`).join('');
+ $('gun-b').textContent=gunAd(S.gun);
+ $('takvim').innerHTML=S.randevular.filter(r=>r.tarih===S.gun&&r.durum!=='iptal').sort((a,b)=>dk(a.saat)-dk(b.saat)).map(r=>`<div class="r"><b class="s">${r.saat}</b><div>${r.hasta?`<button class="ad" data-h="${r.hasta}">${esc(rAd(r))}</button>`:`<b>${esc(rAd(r))}</b>`}<small>${esc(r.islem)}, ${r.sure} dk, ${esc(r.hekim)}</small></div><button class="d ${r.durum}" data-r="${r.id}">${{geldi:'Geldi',gelmedi:'Gelmedi'}[r.durum]||'Bekleniyor'}</button></div>`).join('');
+ $('stok').innerHTML=S.stok.map(s=>`<div class="${s[1]<s[3]?'az':''}"><span><b>${s[0]}</b><span>${s[1]} kaldı${s[1]<s[3]?', sipariş ver':''}</span></span><i style="--w:${s[1]/s[2]*100}%"></i></div>`).join('');
+ $('lab').innerHTML=S.lab.map(l=>`<div class="r" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${l[0]}</b><small>${l[1]}</small></div><span>${l[2]}</span></div>`).join('');
+}
+
+/* Opus 5.6 */
+let sample=null,tts=null,dik=null,aiBitti=false;
+async function sor(metin,sesle){
+ metin=metin.trim();if(!metin||mesgul)return;
+ if(!sample&&!aiBitti){durum('Bağlanıyor, birazdan tekrar dene.');return}
+ const m0=mod,L=S.log[m0];L.push({r:'u',t:metin});$('girdi').value='';mesgul=true;hal='dusun';akan='';durum('');$('gonder').disabled=true;ciz();
+ const g=L.filter(m=>m.r!=='is').slice(-16).map(m=>({role:m.r==='u'?'user':'assistant',content:m.t}));
+ while(g[0].role!=='user')g.shift();
+ g.unshift({role:'user',content:kural()},{role:'assistant',content:'Anlaşıldı.'});
+ try{
+  const y=await (sample||demoYanit)(g,{model:'claude-opus-5-6',modelTier:'complex',effort:'low',tools:ARAC[m0],onText:({text})=>{akan=text;hal='konus';const e=$('akan');if(e){e.textContent=text;$('log').scrollTop=1e6}}});
+  const t=(y.text||'').trim()||'Hazır.';L.push({r:'a',t});
+  if(typeof y.modelApplied==='string'&&!/opus-5-6/.test(y.modelApplied))durum('Bu yanıt başka bir modelden geldi: '+y.modelApplied);
+  if(tts&&(sesle||$('ses').checked))tts.speak(t.slice(0,2000)).catch(()=>{});
+ }catch(e){
+  L.push({r:'a',t:e.code==='rate_limited'?'Kullanım sınırına geldik, biraz sonra tekrar deneyelim.':e.code==='not_granted'?'Yapay zekâ izni verilmedi, bu yüzden yanıt veremiyorum.':'Yanıt alamadım. Tekrar dener misin?'});
+ }
+ mesgul=false;hal='bos';$('gonder').disabled=false;ciz()}
+
+function sesKur(t){tts=t;$('ses-l').hidden=$('rap-ses').hidden=!t;t?.onState(({state})=>{if(!mesgul)hal=state==='speaking'?'konus':'bos'});t?.onLine?.(({id})=>{if(/^rap\d+$/.test(id||''))raporGit(+id.slice(3))})}
+
+/* Claude olmayan görünüm: tarayıcı sesi ve kurallı demo yanıtları */
+function yerelSes(){
+ const y=self.speechSynthesis;if(!y||!self.SpeechSynthesisUtterance)return null;let st=()=>{},ln=()=>{},tur=0;
+ return{onState:f=>{st=f},onLine:f=>{ln=f},stop(){tur++;y.cancel();st({state:'idle'})},
+  async speak(x){const k=++tur;y.cancel();st({state:'speaking'});
+   for(const l of typeof x==='string'?[{text:x}]:x){if(k!==tur)return;if(l.id)ln({id:l.id});
+    await new Promise(b=>{const u=new SpeechSynthesisUtterance(l.text);self._u=u;u.lang=ing(l.text)?'en-US':'tr-TR';u.voice=y.getVoices().find(v=>v.lang.replace('_','-').startsWith(u.lang.slice(0,2)))||null;u.onend=u.onerror=b;y.speak(u)})}
+   if(k===tur)st({state:'idle'})}}}
+const ing=t=>(t.match(/\b(hi|hello|how|much|can|could|the|my|is|are|have|need|appointment|tomorrow|want|please|your|you|and|tooth)\b/gi)||[]).length>1||/^(hi|hello)\b/i.test(t);
+let talep={};
+function gunBul(q){
+ const G=['pazar','pazartesi','salı','çarşamba','perşembe','cuma','cumartesi'],E=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+ if(/bugün|today/.test(q))return gunEk(0);let n=/yarın|tomorrow/.test(q)?1:0;
+ if(!n)for(let i=1;i<8;i++){const d=yerel(gunEk(i)).getDay();if(new RegExp('(^|[^a-zçğıöşü])('+G[d]+'|'+E[d]+')(?![a-zçğıöşü]*tesi)').test(q)){n=i;break}}
+ if(!n)return null;if(yerel(gunEk(n)).getDay()===0)n++;return gunEk(n)}
+const saatBul=q=>{const m=q.match(/\b([01]?\d)[:.]([0-5]\d)\b/);if(m)return p2(+m[1])+':'+m[2];const e=q.match(/\b(\d{1,2})\s*(am|pm)\b/);return e?p2(+e[1]%12+(e[2]==='pm'?12:0))+':00':null};
+async function demoYanit(g,{tools,onText}){
+ const T=(k,i={})=>tools.find(t=>t.name===k).execute(i),m=g.at(-1).content;await new Promise(b=>setTimeout(b,700));
+ let y;try{y=tools.some(t=>t.name==='hasta_ac')?demoKlinik(m,T):demoHasta(m,T)}catch(e){y='Bunu yapamadım: '+e.message+'.'}
+ let a='';for(const w of y.split(' ')){a+=w+' ';onText({text:a});await new Promise(b=>setTimeout(b,28))}
+ return{text:y}}
+function demoKlinik(m,T){
+ const q=m.toLocaleLowerCase('tr'),anilan=S.hastalar.find(h=>q.includes(h.ad.split(' ')[0].toLocaleLowerCase('tr'))),h=anilan||H(S.secili),t=gunBul(q),s=saatBul(q);
+ const gelecek=S.randevular.filter(r=>r.hasta===h.id&&r.durum!=='iptal'&&r.tarih>=S.gun).sort((a,b)=>(a.tarih+a.saat).localeCompare(b.tarih+b.saat));
+ const sec=gelecek.find(r=>t&&r.tarih===t)||gelecek[0];
+ if(/mesaj|hatırlat|teyit/.test(q)){
+  if(!sec)return h.ad+' için ileri tarihli randevu yok, bu yüzden hatırlatma hazırlamadım.';
+  T('mesaj_taslagi',{hasta:h.ad,metin:h.dil==='İngilizce'?`Hi ${h.ad.split(' ')[0]}, this is Prenses Dişçi. A reminder of your appointment on ${yerel(sec.tarih).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} at ${sec.saat}. Please reply to confirm.`:`Merhaba ${h.ad}, Prenses Dişçi'den yazıyoruz. ${gunAd(sec.tarih)} saat ${sec.saat} randevunuzu hatırlatırız. Gelecekseniz bu mesajı yanıtlamanız yeterli.`});
+  return`${h.ad} için mesaj taslağını hazırladım, onayını bekliyor.`}
+ if(/iptal/.test(q)){if(!sec)return h.ad+' için iptal edilecek randevu yok.';T('randevu',{eylem:'iptal',randevu_id:sec.id});return`${h.ad}, ${gunAd(sec.tarih)} ${sec.saat} randevusu için iptal taslağı hazır.`}
+ if(/taşı|ertele|kaydır/.test(q)){if(!sec)return h.ad+' için taşınacak randevu yok.';const y=t||gunEk(yerel(gunEk(1)).getDay()?1:2),b=s||bosluk({tarih:y,sure:sec.sure,hekim:sec.hekim}).bos[0]?.saat;if(!b)return'O gün boşluk yok, başka bir gün söyle.';T('randevu',{eylem:'tasi',randevu_id:sec.id,tarih:y,saat:b});return`${h.ad} için ${gunAd(y)} saat ${b} taslağını hazırladım, onayını bekliyor.`}
+ const nos=[...q.replace(/\d{1,2}[:.]\d\d/g,'').matchAll(/(?<!\d)[1-4][1-8](?!\d)/g)],cik=[];
+ const DU=[[/düş|kırıl|kırık|hassas/,'diger'],[/çürük|çürü/,'curuk'],[/çekilmiş|eksik|yok/,'eksik'],[/çekim|çekil/,'cekim'],[/kanal/,'kanal'],[/dolgu/,'dolgu'],[/kaplama|kron/,'kaplama'],[/implant/,'implant'],[/gömülü/,'gomulu']];
+ const temiz=q.replace(/\d{1,2}[:.]\d\d/g,'');
+ nos.forEach((x,i)=>{const p=temiz.slice(x.index+2,nos[i+1]?.index),d=DU.find(z=>z[0].test(p)||(!nos[i+1]&&nos.length===1&&z[0].test(temiz)));if(!d)return;
+  const yz=(p.match(/mezial|distal|okluzal|bukkal|lingual|palatinal|servikal|insizal/g)||[]).join(', ');
+  T('dis_bulgusu',{hasta:h.ad,dis:+x[0],durum:d[1],detay:d[1]==='diger'?p.split(/[,.]|\bişle/)[0].replace(/^\s*numara:?/,'').trim():yz});cik.push(x[0])});
+ if(nos.length&&!cik.length)return nos[0][0]+' numara için ne işleyeyim? Örneğin çürük, dolgu, kanal ya da çekim planı diyebilirsin.';
+ let rv='';
+ if(/randevu/.test(q)&&/(ver|aç|oluştur|yaz|ayarla|koy)(?![a-zçğıöşü]{4})/.test(q)){const y=t||gunEk(yerel(gunEk(1)).getDay()?1:2),b=bosluk({tarih:y,sure:45}).bos,z=s?{saat:s,hekim:HEKIM[0]}:b[0];if(z){T('randevu',{eylem:'olustur',hasta:h.ad,tarih:y,saat:z.saat,sure:45,hekim:z.hekim,islem:cik.length?'Tedavi, '+cik.join(', '):'Muayene'});rv=`${gunAd(y)} saat ${z.saat} randevusunu`}}
+ if(cik.length||rv)return`${h.ad} için ${[cik.length?cik.join(', ')+' numara bulgusunu':'',rv].filter(Boolean).join(' ve ')} taslak olarak hazırladım, onayını bekliyor.${h.uyari?' Kayıtta uyarı var: '+h.uyari.toLocaleLowerCase('tr')+'.':''}`;
+ if(/stok|sipariş|malzeme/.test(q))return'Sipariş listesi: '+S.stok.filter(x=>x[1]<x[3]).map(x=>`${x[0]}, ${x[2]-x[1]} adet`).join('; ')+'. Tam kapasiteye göre hesapladım.';
+ if(/laboratuvar|\blab/.test(q))return S.lab.map(l=>`${l[0]}, ${l[1]}, ${l[2]}`).join('. ')+'.';
+ if(anilan||/dikkat|uyarı|alerji|özet|not/.test(q)){T('hasta_ac',{ad:h.ad});return`${h.ad}, ${h.yas} yaşında. ${h.uyari?'Uyarı: '+h.uyari+'. ':'Kayıtlı uyarı yok. '}${h.not}${gelecek[0]?` Sıradaki randevu ${gunAd(gelecek[0].tarih)} ${gelecek[0].saat}, ${gelecek[0].islem.toLocaleLowerCase('tr')}.`:''}`}
+ if(/bugün|günaydın|takvim|gün nasıl/.test(q))return karsilama();
+ return'Bu demo sınırlı komut anlıyor. Şunları deneyebilirsin: 36 distalde çürük var, işle. Ali Yıldız için teyit mesajı hazırla. Zeynep’i yarına taşı.'}
+function demoHasta(m,T){
+ const q=m.toLocaleLowerCase(ing(m)?'en':'tr'),e=talep.e=ing(m)||(!!talep.e&&!/[çğışöü]/.test(q)),D=(a,b)=>e?b:a;
+ if(/nefes|yut(ma|kun|am)|kanama.*(durm|devam)|(yüz|çene).*(şiş|kır)|breath|swallow|bleed|swollen face|face.*sw/.test(q)){T('insana_aktar',{ozet:m,acil:true});return D('Kanama durmuyorsa, nefes ya da yutma güçlüğün varsa hemen 112’yi ara veya acile git. Kliniğe de acil olarak ilettim.','If the bleeding does not stop, or you have trouble breathing or swallowing, call 112 or go to an emergency room now. I have also alerted the clinic.')}
+ if(/diş.*(yerinden|çıktı|fırla)|knocked out/.test(q)){T('insana_aktar',{ozet:m,acil:true});return D('Hemen kliniğe ya da acile gel. Kalıcı dişse kökünden tutmadan süt içinde getir. Kliniğe acil olarak ilettim.','Come to the clinic or an emergency room right away. If it is a permanent tooth, keep it in milk and do not touch the root. I have alerted the clinic.')}
+ const gn=gunBul(q),st=saatBul(q),tel=m.replace(/\d{1,2}[:.]\d\d/g,'').match(/\+?\d[\d\s-]{5,}\d/);
+ if(gn)talep.gun=gn;
+ if(st)talep.saat=st;
+ if(tel){talep.tel=tel[0].trim();const a=m.replace(tel[0],'').replace(/\b(adım|ismim|ben|telefonum|numaram|my name is|i'm|i am|hi|hello|phone|merhaba)\b/gi,'').replace(/\d{1,2}[:.]\d\d/g,'').split(/[,.\n?]/).map(x=>x.trim()).find(x=>x.length>2);if(a)talep.ad=a.slice(0,60)}
+ if(/fiyat|ücret|kaç para|ne kadar tut|how much|price|cost/.test(q)&&!talep.tel)return D('Fiyat, hekim muayene ettikten sonra netleşiyor. İstersen sana bir muayene randevusu ayarlayayım, hangi gün uygun?','The price is set after the dentist examines you. Would you like an appointment? Which day suits you?');
+ if(/ne kadar sür|how long/.test(q))return D('Süre ağzın durumuna göre değişiyor, hekim muayenede netleştirir. Randevu ister misin?','It depends on your case, and the dentist will tell you at the examination. Would you like an appointment?');
+ if(talep.gun||/randevu|appointment|book/.test(q)){
+  if(!talep.gun){return D('Hangi gün gelmek istersin? Yarın ya da bir gün adı yazabilirsin.','Which day would you like? You can say tomorrow or a weekday.')}
+  const b=bosluk({tarih:talep.gun,sure:30}).bos,gA=e?yerel(talep.gun).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}):gunAd(talep.gun);
+  const z=talep.saat&&HEKIM.map(h=>{try{saatKontrol(talep.gun,talep.saat,30,h);return h}catch{}}).find(Boolean);
+  if(!z){talep.saat=null;const u=[...new Set(b.map(x=>x.saat))].sort().slice(0,4);if(!u.length){talep.gun=null;return D('O gün boş saat yok. Başka bir gün söyler misin?','There is no free time that day. Could you choose another day?')}return D(`${gA} için boş saatler: ${u.join(', ')}. Hangisi uygun?`,`Free times on ${gA}: ${u.join(', ')}. Which one works for you?`)}
+  if(!talep.ad||!talep.tel)return D(`${gA} saat ${talep.saat} uygun. Adını ve telefonunu yazar mısın? Bu bir demo, uydurma bilgi yazabilirsin.`,`${gA} at ${talep.saat} is free. What is your name and phone number? This is a demo, so made-up details are fine.`);
+  T('randevu_talebi',{ad:talep.ad,telefon:talep.tel,tarih:talep.gun,saat:talep.saat,sure:30,hekim:z,sebep:'Muayene'});const o={...talep};talep={e};
+  return D(`Teşekkürler. ${gA} saat ${o.saat} için talebini kliniğe ilettim, onaylayınca kesinleşir.`,`Thank you. I sent your request for ${gA} at ${o.saat} to the clinic. It is confirmed once they approve it.`)}
+ return D('Bu demo randevu, fiyat ve acil durum sorularını yanıtlıyor. Örneğin: Yarın için randevu alabilir miyim?','This demo answers questions about appointments, prices and emergencies. For example: Can I book an appointment for tomorrow?')}
+
+let dinle=false,biriken='';
+const bosalt=()=>{const t=biriken.trim();biriken='';if(t)sor(t,true)};
+(async()=>{
+ const c=self.claude,demoAc=()=>{if(sample)return;aiBitti=true;$('demo').hidden=false;if(!tts)sesKur(yerelSes())};if(!c?.use){demoAc();return}
+ setTimeout(demoAc,6000);
+ c.use('sample').then(s=>{sample=s;if(s){aiBitti=true;$('demo').hidden=true}else demoAc()});
+ c.use('tts').then(t=>{if(t)sesKur(t)});
+ c.use('dictation').then(d=>{dik=d;if(!d)return;$('mik').hidden=false;
+  d.onPartial(({text})=>{$('girdi').value=(biriken+' '+text).trim()});
+  d.onFinal(({text})=>{biriken=(biriken+' '+text).trim();$('girdi').value=biriken});
+  d.onState(({state})=>{dinle=state==='listening';hal=dinle?'dinle':'bos';$('mik').classList.toggle('acik',dinle);$('mik').setAttribute('aria-label',dinle?'Bitir ve gönder':'Konuşmaya başla');durum(dinle?'Dinliyorum. Bitince mikrofona bas.':'');if(!dinle)setTimeout(bosalt,400)})});
+})();
+$('mik').onclick=()=>{if(dinle){dik.stop().catch(()=>{});return}if(mesgul)return;tts?.stop?.();biriken='';dik.start().catch(e=>{durum(e.code==='not_granted'?'Mikrofon izni yok, yazarak devam edebilirsin.':'Mikrofon açılamadı, tekrar dene.')})};
+
+$('form').onsubmit=e=>{e.preventDefault();sor($('girdi').value)};
+$('girdi').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();sor($('girdi').value)}};
+$('oneri').onclick=e=>{const b=e.target.closest('button');if(b)sor(b.textContent)};
+const modSec=m=>{if(mesgul)return;mod=m;ciz()};
+$('m-klinik').onclick=()=>{raporKapat();modSec('klinik')};$('m-hasta').onclick=()=>{raporKapat();modSec('hasta')};
+$('bekleyen').onclick=()=>{raporKapat();modSec('klinik');document.querySelector('[data-bek]')?.scrollIntoView({block:'center'})};
+$('log').onclick=e=>{const b=e.target.closest('button');if(!b||mesgul)return;
+ if(b.id==='geri'){const g=gecmis.pop();[S.hastalar,S.randevular]=JSON.parse(g.v);S.log.klinik.find(m=>m.id===g.id).d='bekliyor';durum('Geri alındı.');ciz()}
+ if(b.dataset.on)onayla(b.dataset.on);
+ if(b.dataset.ret){S.log.klinik.find(m=>m.id===b.dataset.ret).d='vazgecildi';ciz()}
+ if(b.dataset.kop)navigator.clipboard.writeText(S.log.klinik.find(m=>m.id===b.dataset.kop).metin).then(()=>durum('Kopyalandı.'),()=>durum('Kopyalanamadı, metni elle seç.'))};
+const disSec=e=>{const g=e.target.closest('[data-n]');if(!g)return;disAc(+g.dataset.n)},disAc=n=>{S.dis=n;$('girdi').value=S.dis+' numara: ';ciz();$('girdi').focus()};
+$('sema').onclick=disSec;$('sema').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();disSec(e)}};
+$('takvim').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.h){S.secili=b.dataset.h;S.dis=null;mod=mesgul?mod:'klinik';ciz();document.querySelector('main').scrollIntoView({block:'start'})}
+ if(b.dataset.r){const r=S.randevular.find(x=>x.id===b.dataset.r);r.durum={'':'geldi',geldi:'gelmedi',gelmedi:''}[r.durum];ciz()}};
+$('sifirla').onclick=()=>{if(mesgul)return;S=ornek();gecmis=[];gorulen={klinik:0,hasta:0};mod='klinik';durum('Örnek veriler sıfırlandı.');ciz()};
+
+/* sabah raporu */
+let RA=[],ri=0,sesli=false;
+function raporKur(){
+ const b=S.randevular.filter(r=>r.tarih===S.gun&&r.durum!=='iptal').sort((x,y)=>dk(x.saat)-dk(y.saat)),pct=m=>(m-540)/5.4;
+ const doluluk=h=>Math.round(b.filter(r=>r.hekim===h).reduce((a,r)=>a+r.sure,0)/480*100);
+ const A=[{t:`Günaydın. Bugün ${b.length} randevu var, ilki ${b[0]?.saat||'yok'}. ${HEKIM.map(h=>`${h} yüzde ${doluluk(h)} dolu`).join(', ')}.`,
+  v:HEKIM.map(h=>`<div class="hek"><span><b>${h}</b><span>%${doluluk(h)} dolu</span></span><div><em style="left:${pct(780)}%;width:${60/5.4}%"></em>${b.filter(r=>r.hekim===h).map((r,k)=>`<u class="${r.sure<90?'kisa':''}" style="--k:${k};left:${pct(dk(r.saat))}%;width:calc(${r.sure/5.4}% - 2px)" title="${esc(r.saat+' '+rAd(r))}">${r.sure>=45?r.saat:''}</u>`).join('')}</div></div>`).join('')+'<div class="saatler"><span>09:00</span><span>öğle arası 13:00-14:00</span><span>18:00</span></div>'}];
+ const g=new Set();
+ for(const r of b){const h=H(r.hasta);if(!h?.uyari||g.has(h.id))continue;g.add(h.id);
+  A.push({h:h.id,t:`${h.ad} saat ${r.saat} için geliyor. Kayıtta uyarı var: ${h.uyari.toLocaleLowerCase('tr')}.`,v:`<div class="dev"><b>${r.saat}</b><span>${esc(r.islem)}</span><small>${esc(r.hekim)}, ${r.sure} dakika</small></div><p class="ik" style="margin-top:18px">${esc(h.uyari)}</p><p class="not" style="margin-top:12px;font-size:16px">${esc(h.not)}</p>`})}
+ const az=S.stok.filter(s=>s[1]<s[3]),lb=S.lab.filter(l=>/bugün/.test(l[2]));
+ A.push({t:`${az.length?'Stokta azalan: '+az.map(s=>s[0]+' '+s[1]+' adet').join(', ')+'.':'Stokta eksik yok.'} ${lb.map(l=>`Laboratuvardan bugün ${l[0]} için ${l[1]} gelecek.`).join(' ')}`,v:`<div class="stok">${$('stok').innerHTML}</div>`});
+ const n=isler().length,bas=[];
+ if(n)bas.push(['#bek',`${n} bekleyen onaya bak`,'Taslaklar ve hasta hattından gelenler']);
+ if(b.some(r=>r.hasta==='h2'))bas.push(['Mehmet Kaya için bugünkü çekim öncesi hekim notunu ve uyarıyı özetle','Mehmet Kaya’nın çekim öncesi notunu aç','Kan sulandırıcı kaydı var']);
+ bas.push(['Ali Yıldız’a bugünkü randevusu için kısa bir teyit mesajı hazırla','Ali Yıldız’a teyit mesajı hazırla','Son randevusuna gelmemişti']);
+ if(az.length)bas.push(['Azalan stoklar için kısa bir sipariş listesi çıkar','Sipariş listesi çıkar',az.map(s=>s[0]).join(', ')]);
+ A.push({t:`Güne başlamadan ${bas.length} iş öneriyorum. Hangisinden başlayalım?`,son:true,v:`<div class="yap">${bas.map((x,k)=>`<button style="--k:${k}" data-is="${esc(x[0])}">${esc(x[1])}<small>${esc(x[2])}</small></button>`).join('')}</div>`});
+ return A}
+function raporGit(i){
+ if($('rapor').hidden||!RA[i])return;ri=i;const a=RA[i];
+ $('rap-t').innerHTML=a.t.split(' ').map((w,k)=>`<span style="--k:${k}">${esc(w)} </span>`).join('');$('rap-v').innerHTML=a.v;
+ $('rapor').style.setProperty('--sn',Math.max(5,a.t.split(' ').length*.42)+'s');
+ $('cizgi').innerHTML=RA.map((_,k)=>`<button data-k="${k}" class="${k<i?'ge':k===i?'si':''}" aria-label="Adım ${k+1}"><i></i></button>`).join('');
+ $('rap-g').disabled=!i;$('rap-i').disabled=i===RA.length-1;$('rap-d').hidden=sesli||a.son;
+ if(a.h){S.secili=a.h;S.dis=null;ciz()}else uc?.tara()}
+function raporAc(){if(mesgul)return;mod='klinik';ciz();RA=raporKur();S.rapor=1;sakla();sesli=false;$('rapor').className='oto';$('rap-d').textContent='Duraklat';$('rap-ses').textContent='Sesli anlat';$('rapor').hidden=false;raporGit(0)}
+function raporSus(){if(!sesli)return;sesli=false;tts?.stop();$('rap-ses').textContent='Sesli anlat'}
+function raporKapat(){raporSus();$('rapor').hidden=true}
+$('rap-ac').onclick=()=>{raporAc();document.querySelector('main').scrollIntoView({block:'start'})};$('rap-x').onclick=raporKapat;
+$('cizgi').addEventListener('animationend',()=>{if(!sesli&&ri<RA.length-1)raporGit(ri+1)});
+$('cizgi').onclick=e=>{const b=e.target.closest('button');if(b){raporSus();raporGit(+b.dataset.k)}};
+$('rap-g').onclick=()=>{raporSus();raporGit(ri-1)};$('rap-i').onclick=()=>{raporSus();raporGit(ri+1)};
+$('rap-d').onclick=()=>{const d=$('rapor').classList.toggle('dur');$('rap-d').textContent=d?'Devam et':'Duraklat'};
+$('rap-c').onclick=()=>navigator.clipboard.writeText('Sabah raporu, '+gunAd(S.gun)+'\n\n'+RA.slice(0,-1).map(a=>a.t).join('\n')).then(()=>{$('rap-c').textContent='Kopyalandı'},()=>{$('rap-c').textContent='Kopyalanamadı'});
+$('rap-ses').onclick=async()=>{if(sesli){raporSus();$('rapor').className='oto dur';$('rap-d').textContent='Devam et';raporGit(ri);return}
+ sesli=true;$('rapor').className='';$('rap-ses').textContent='Sesi durdur';raporGit(ri);
+ try{await tts.speak(RA.slice(ri).map((a,k)=>({text:a.t,id:'rap'+(ri+k)})))}catch{}
+ if(sesli){sesli=false;$('rap-ses').textContent='Sesli anlat'}};
+$('rap-v').onclick=e=>{const b=e.target.closest('[data-is]');if(!b)return;raporKapat();b.dataset.is==='#bek'?$('bekleyen').click():sor(b.dataset.is)};
+
+/* 3B ağız */
+function agizKur(){
+ if(!self.THREE)return null;const T=THREE,kap=$('sahne');let R;T.ColorManagement.legacyMode=false;T.ColorManagement.enabled=true;
+ try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch{return null}
+ const sakin=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.12;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;kap.append(R.domElement);
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(28,1,100,3000),kok=new T.Group();sc.add(kok);
+ sc.add(new T.HemisphereLight(0xffffff,0xd9685f,.62));
+ const gunes=new T.DirectionalLight(0xfff4e6,1.25);gunes.position.set(-190,260,420);gunes.castShadow=true;gunes.shadow.mapSize.set(1024,1024);Object.assign(gunes.shadow.camera,{left:-260,right:260,top:290,bottom:-290,near:50,far:1000});gunes.shadow.bias=-.002;gunes.shadow.normalBias=1.5;sc.add(gunes);
+ const yan=new T.DirectionalLight(0x9fd8ea,.45);yan.position.set(260,-120,160);sc.add(yan);
+ const kalip=tip=>{const g=new T.SphereGeometry(1,40,28),p=g.attributes.position,us=(v,e)=>Math.sign(v)*Math.abs(v)**e;
+  for(let i=0;i<p.count;i++){let x=us(p.getX(i),.62),y=us(p.getY(i),.62),z=us(p.getZ(i),.6);const u=Math.max(0,z);
+   if(tip===0){z+=u*(.3*Math.abs(Math.sin(x*2.6)*Math.sin(y*2.6))-.16)}
+   if(tip===1){z+=u*(.32*Math.abs(Math.sin(y*2.6))-.14);x*=1-.1*u}
+   if(tip===2){x*=1-.42*u;y*=1-.42*u;z+=u*.25}
+   if(tip===3){y*=1-.58*u;x*=1+.06*u;z+=u*.12}
+   p.setXYZ(i,x,y,z)}
+  g.computeVertexNormals();return g};
+ const G=[0,1,2,3].map(kalip),cene=[new T.Group(),new T.Group()];kok.add(...cene);
+ const et=new T.MeshPhysicalMaterial({color:0xd8545a,roughness:.38,clearcoat:.6,clearcoatRoughness:.3});
+ const D={};
+ DISLER.forEach(n=>{const o=YER[n],k=n%10,tip=k>5?0:k>3?1:k===3?2:3,c=cene[n<30?0:1],yk=[17,18,22,21][tip];
+  const m=new T.Mesh(G[tip],new T.MeshPhysicalMaterial({color:0xfff6e6,roughness:.24,clearcoat:.8,clearcoatRoughness:.16,emissive:0x0d5568,emissiveIntensity:0}));
+  m.scale.set(o.g/2*1.04,k>5?19:k>3?16:k===3?13:11,yk);m.rotation.z=-o.a*Math.PI/180;m.castShadow=m.receiveShadow=true;m.userData.n=n;
+  const g=new T.Group();g.position.set(o.x-200,250-o.y,0);g.add(m);const is=new T.Group();is.position.z=yk*.92;is.rotation.z=m.rotation.z;g.add(is);c.add(g);
+  const e=document.createElement('button');e.className='no';e.dataset.n=n;e.textContent=n;kap.append(e);
+  D[n]={g,m,is,e,et:new T.Vector3(o.tx-200,250-o.ty,6),z:0,hz:0,par:0,key:null,y:250-o.y}});
+ cene.forEach((c,i)=>{const pts=(i?[8,7,6,5,4,3,2,1].map(n=>40+n).concat([1,2,3,4,5,6,7,8].map(n=>30+n)):[8,7,6,5,4,3,2,1].map(n=>10+n).concat([1,2,3,4,5,6,7,8].map(n=>20+n))).map(n=>D[n].g.position.clone());
+  const t=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),120,24,18),et);t.scale.z=.62;t.position.z=-13;t.receiveShadow=true;c.add(t);
+  for(const q of[pts[0],pts.at(-1)]){const b=new T.Mesh(new T.SphereGeometry(24,24,16),et);b.scale.z=.62;b.position.set(q.x,q.y,-13);c.add(b)}});
+ const ort=(c,x={})=>new T.MeshStandardMaterial({color:c,roughness:.4,...x}),ISR={
+  curuk:()=>{const a=new T.Mesh(new T.SphereGeometry(5.5,16,12),ort(0x2a120a,{roughness:.9}));a.scale.z=.55;const b=a.clone();b.scale.multiplyScalar(.55);b.position.set(5,3,0);return[a,b]},
+  dolgu:()=>{const a=new T.Mesh(new T.SphereGeometry(8,20,14),ort(0x8fb4c6,{metalness:.7,roughness:.25}));a.scale.set(1,.8,.45);return[a]},
+  kanal:()=>[new T.Mesh(new T.TorusGeometry(7,1.9,10,28),ort(0xc2262e))],
+  implant:()=>[0,3.4,6.8].map(z=>{const a=new T.Mesh(new T.TorusGeometry(7-z*.45,1.5,10,28),ort(0x76858f,{metalness:.9,roughness:.25}));a.position.z=z-1;return a}),
+  cekim:()=>[.78,-.78].map(r=>{const a=new T.Mesh(new T.BoxGeometry(24,4,4),ort(0xc2262e));a.rotation.z=r;a.position.z=5;return a}),
+  diger:()=>[new T.Mesh(new T.SphereGeometry(4,14,10),ort(0x0d5568))]};
+ /* çekirdek */
+ const N=1500,ps=new Float32Array(N*3);for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.39996;ps.set([Math.cos(a)*r,y,Math.sin(a)*r],i*3)}
+ const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(ps,3));
+ const pm=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:{value:0},a:{value:.1},p:{value:1}},vertexShader:`uniform float t,a,p;varying float v;void main(){vec3 q=position;float n=sin(q.x*4.+t*1.7)*sin(q.y*5.-t*1.3)*sin(q.z*4.+t);float w=sin(q.y*9.-t*5.)*.35;q*=1.+a*(n+w);v=.5+.5*q.z;vec4 m=modelViewMatrix*vec4(q,1.);gl_Position=projectionMatrix*m;gl_PointSize=p*(1.3+2.2*v)*(1.+a);}`,fragmentShader:`varying float v;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(1.,.985,.94,(.18+.82*v)*smoothstep(.5,.2,d));}`});
+ const orb=new T.Points(pg,pm);orb.scale.setScalar(54);orb.position.z=10;kok.add(orb);
+
+ let kl=true,secN=null,acilis=0,tarama=-9,t=0,son=0,durdu=sakin,amp=.1,orbS=54,hiz=.3,kat=sakin?.2:1.38,fx=0,fy=0,gor=true,W=1,HH=1;
+ const v=new T.Vector3();
+ const ciz3=()=>{
+  kok.rotation.set(-.1+fy*.16,fx*.26+(durdu?0:Math.sin(t*.35)*.05),0);
+  cene.forEach((c,i)=>{const s=i?-1:1,k=kat+(hal==='konus'&&!durdu?Math.sin(t*9)*.018:0);c.rotation.x=s*k;c.position.y=s*24*Math.min(1,k/1.38);c.visible=kl});
+  for(const n of DISLER){const d=D[n];d.z+=(d.hz-d.z)*(durdu?1:.14);d.g.position.z=d.z+(d.tas&&!durdu?Math.sin(t*3)*1.6:0);
+   const q=(d.y-tarama)/26;d.m.material.emissiveIntensity=Math.min(1,Math.exp(-q*q)*.75+(d.tas?.3+.2*Math.sin(t*4):0)+(secN===n?.45:0));
+   v.copy(d.et);d.g.parent.localToWorld(v);v.project(cam);d.e.style.transform=`translate(${((v.x+1)/2*W).toFixed(1)}px,${((1-v.y)/2*HH).toFixed(1)}px) translate(-50%,-50%)`;d.e.style.opacity=kl?Math.max(0,1-(kat-.2)*2.4):0;d.e.style.visibility=kl?'':'hidden'}
+  pm.uniforms.t.value=t;pm.uniforms.a.value=amp;orb.scale.setScalar(orbS);orb.rotation.y=t*.25;R.render(sc,cam)};
+ const don=z=>{if(!gor||document.hidden){son=0;requestAnimationFrame(don);return}
+  const dt=son?Math.min(.05,(z-son)/1000):.016;son=z;
+  if(!durdu){const h={bos:[.1,.6],dinle:[.32,1.5],dusun:[.2,3.4],konus:[.42,2.2]}[hal];hiz+=(h[1]-hiz)*.06;amp+=(h[0]*(hal==='konus'?.75+.35*Math.sin(t*4):1)-amp)*.1;t+=dt*hiz;
+   acilis+=dt;if(acilis>.25)kat+=((kl?.2:1.38)-kat)*Math.min(1,dt*3.2);orbS+=((kl?54:125)-orbS)*Math.min(1,dt*4);if(tarama>-300)tarama-=dt*330;ciz3()}
+  requestAnimationFrame(don)};
+ const boy=()=>{W=kap.clientWidth;HH=kap.clientHeight;if(!W||!HH)return;R.setSize(W,HH,false);cam.aspect=W/HH;const f=Math.tan(14*Math.PI/180);cam.position.z=Math.max(262/f,205/f/cam.aspect)+30;cam.updateProjectionMatrix();cam.updateMatrixWorld();pm.uniforms.p.value=R.getPixelRatio()*Math.max(.8,Math.min(1.3,HH/480));kok.updateMatrixWorld();ciz3()};
+ const ro=new ResizeObserver(boy);ro.observe(kap);const io=new IntersectionObserver(e=>{gor=e[0].isIntersecting});io.observe(kap);
+ const isin=new T.Raycaster(),vur=e=>{const b=R.domElement.getBoundingClientRect();isin.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),cam);return kl&&isin.intersectObjects(DISLER.map(n=>D[n].m))[0]?.object.userData.n};
+ kap.onpointermove=e=>{if(e.pointerType!=='mouse'||durdu)return;const b=kap.getBoundingClientRect();fx=(e.clientX-b.left)/b.width*2-1;fy=(e.clientY-b.top)/b.height*2-1};kap.onpointerleave=()=>{fx=fy=0};
+ kap.onclick=e=>{const b=e.target.closest('[data-n]'),n=b?+b.dataset.n:vur(e);if(n)disAc(n)};
+ $('dur').hidden=false;const yaz=()=>{$('dur').textContent=durdu?'Hareket ettir':'Durdur'};yaz();$('dur').onclick=()=>{durdu=!durdu;if(durdu){kat=kl?.2:1.38;orbS=kl?54:125;tarama=-999;ciz3()}yaz()};
+ requestAnimationFrame(don);
+ return{tara(){if(!durdu)tarama=300},guncelle(h,tas,k){kl=k;secN=S.dis;
+  for(const n of DISLER){const d=D[n],tk=tas.findLast(m=>m.dis===n),st=tk?tk.durum:h.dis[n]?.[0],key=(st||'')+(tk?'t':'');d.tas=!!tk;d.e.classList.toggle('sec',secN===n);d.e.setAttribute('aria-label',n+' numara'+(st?', '+DURUM[st]:'')+(tk?', taslak':''));
+   d.hz=(secN===n?9:0)+(st==='gomulu'?-15:0);
+   if(d.key!==key){d.key=key;d.is.clear();ISR[st]&&d.is.add(...ISR[st]());const m=d.m.material;m.color.set({kaplama:0xf2bf62,implant:0xb9c6ce,cekim:0xf3b7ab,eksik:0xffffff}[st]||0xfff6e6);m.metalness={implant:.75,kaplama:.35}[st]||0;m.transparent=st==='eksik';m.opacity=st==='eksik'?.16:1;m.depthWrite=st!=='eksik';d.m.castShadow=st!=='eksik';m.needsUpdate=true;if(!durdu&&tk)d.z=26}}
+  if(durdu){kat=kl?.2:1.38;orbS=kl?54:125;ciz3()}}}
+}
+uc=agizKur();
+ciz();
+if(!S.rapor)raporAc();
+}
+</script>
+</body>
+</html>
