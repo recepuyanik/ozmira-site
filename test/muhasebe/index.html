@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muhasebe sınav rehberi</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Finans öğrencileri için Türkçe muhasebe sınav rehberi: 5 konu anlatım videosu, interaktif örnekler, sınav sorusu ve PDF çalışma kitabı.">
+<meta property="og:title" content="Muhasebe sınav rehberi">
+<meta property="og:description" content="Kâr var. Nakit nerede? 5 video, interaktif örnekler ve çözümlü sınav sorusu.">
+<meta property="og:image" content="https://ozmira.app/test/muhasebe/kapak.jpg">
+<meta property="og:url" content="https://ozmira.app/test/muhasebe/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(/test/muhasebe/schibsted-grotesk-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(/test/muhasebe/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2212}</style>
+<style>
+/* Pink always means profit, emerald always means cash. Square blocks, like a printed box. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#07130d,#effaf4);--mut:light-dark(#4a5650,#a8bdb2);--line:light-dark(#07130d2e,#effaf433);--cash:#00a86b;--profit:#ffd6e0;--on:#07130d;--bad:light-dark(#b8002f,#ff9db3);--good:light-dark(#00704a,#4fe0a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+html:not(.en) e-n,html.en t-r{display:none}
+::selection{background:var(--cash);color:var(--on)}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.02;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.08;font-weight:800;letter-spacing:-.015em;max-width:22ch}
+h3{font-size:19px;line-height:1.25;font-weight:800}
+p{max-width:68ch}a{color:inherit;text-underline-offset:3px}small{font-size:14px;color:var(--mut)}
+.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}.in{max-width:1180px;margin:auto;display:grid;gap:26px}
+.pink{background:var(--profit);color:var(--on);--ink:#07130d;--mut:#4b3a40;--line:#07130d3d;--bad:#a80029;--good:#00583a}
+.green{background:var(--cash);color:var(--on);--ink:#07130d;--mut:#04291b;--line:#07130d55}
+.black{background:#07130d;color:#effaf4;--ink:#effaf4;--mut:#a8bdb2;--line:#effaf440}
+.rule{border-top:1.5px solid var(--line)}
+.two{display:grid;gap:26px 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+button,input,.btn{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:none;font-weight:700;cursor:pointer;transition:transform .12s,background .12s}
+button:active{transform:scale(.97)}button:disabled{opacity:.35;cursor:default}
+button.main{background:var(--ink);color:var(--bg)}.pink button.main,.green button.main{color:#fff}
+@media(hover:hover){button:not(:disabled):not(.main):hover{background:var(--line)}}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.num{text-align:right;white-space:nowrap;font-weight:700}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+.stamp{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px 6px 10px;border:3px double currentColor;font-weight:800;text-decoration:none;justify-self:start}.stamp:hover{text-decoration:underline}.stamp svg{flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid var(--line)}
+#top>*{padding:22px max(16px,2.2vw)}
+.ttl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-content:start}.ttl>h1,.ttl>p{flex:1 0 100%}
+.lang{display:flex;justify-self:start}.lang button{border-width:1.5px;margin-right:-1.5px}.lang [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pot{display:flex;flex-direction:column;gap:2px;min-height:270px;color:var(--on)}
+.pot b{font-size:clamp(27px,5vw,54px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.pot .d{font-weight:700;min-height:1.5em}
+.bars{flex:1;display:flex;align-items:flex-end;gap:3px;min-height:120px;margin-top:12px;border-bottom:2px solid var(--on)}
+.bars i{flex:1;background:var(--on);opacity:.28;transition:height .25s ease-out}.bars i.now{opacity:1}
+.ev{grid-column:1/-1;display:grid;gap:12px;align-content:start}
+.ev h2{font-size:24px;max-width:none}.ev .txt{min-height:6.2em}
+.je{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;font-weight:500;min-height:4.8em;align-content:start}
+.ctl{display:flex;gap:10px;align-items:center}.ctl input{flex:1;height:44px;accent-color:var(--cash)}
+@media(max-width:899px){.ctl{order:-1}}
+@media(min-width:900px){#top{grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr);grid-template-rows:auto 1fr}.ttl{grid-area:1/1;padding-left:max(5vw,16px)!important}.ev{grid-area:2/1;padding-left:max(5vw,16px)!important}.pot{grid-row:1/3;padding-block:30px!important}#pp{grid-column:2}#pc{grid-column:3}}
+</style>
+<header id="top">
+  <div class="ttl">
+    <div class="lang" role="group" aria-label="Dil / Language"><button id="ltr" aria-pressed="true">Türkçe</button><button id="len" aria-pressed="false">English</button></div>
+    <a class="stamp" href="https://ozmira.app/tr/"><svg viewBox="0 0 200 200" width="30" height="30" aria-hidden="true"><g transform="translate(14 -14)" fill="none" stroke="currentColor" stroke-width="12"><circle cx="86" cy="114" r="78" opacity=".45"/><circle cx="100" cy="100" r="46" opacity=".8"/><circle cx="114" cy="86" r="16" fill="currentColor" stroke="none"/></g></svg><span><t-r>Ozmira tarafından yapılmıştır</t-r><e-n>Made by Ozmira</e-n></span></a>
+    <h1><t-r>Kâr var. Nakit nerede?</t-r><e-n>There’s profit. Where’s the cash?</e-n></h1>
+    <p><t-r>Brew Cart Ltd, İngiltere’de bir kahve arabası (örnek şirket). İlk yılındaki 14 işlemi tek tek ilerlet, kâr ile nakdin nasıl ayrıldığını izle. Rehberin tamamı bu şirketin üzerinden gidiyor.</t-r><e-n>Brew Cart Ltd is a coffee cart in England (a made-up company). Step through the 14 transactions of its first year and watch profit and cash drift apart. The whole guide uses this one company.</e-n></p>
+  </div>
+  <div class="pot" id="pp" style="background:var(--profit)"><span><t-r>Kâr (Profit)</t-r><e-n>Profit</e-n></span><b id="vp"></b><span class="d" id="dp"></span><div class="bars" id="bp" aria-hidden="true"></div></div>
+  <div class="pot" id="pc" style="background:var(--cash)"><span><t-r>Nakit (Cash)</t-r><e-n>Cash</e-n></span><b id="vc"></b><span class="d" id="dc"></span><div class="bars" id="bc" aria-hidden="true"></div></div>
+  <div class="ev">
+    <h2 id="et" aria-live="polite"></h2><p class="txt" id="ex"></p>
+    <div class="je" id="ej"></div>
+    <div class="ctl"><button id="prev"><t-r>Geri</t-r><e-n>Back</e-n></button><input type="range" id="step" min="1" max="14" step="1" aria-label="İşlem / Transaction"><button id="next" class="main"><t-r>İleri</t-r><e-n>Next</e-n></button></div>
+  </div>
+</header>
+
+<style>
+nav{background:var(--bg);border-bottom:1.5px solid var(--line);z-index:5}@media(min-width:900px){nav{position:sticky;top:0}}
+nav div{display:flex;padding-inline:max(5vw - 12px,4px)}nav a{padding:12px;min-height:48px;text-decoration:none;font-weight:700;white-space:nowrap}nav a:hover{text-decoration:underline}
+.eq{display:grid;gap:26px 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.eq .tot{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:6px;font-weight:800}.eq .tot b{font-size:30px}
+.ln{display:grid;grid-template-columns:1fr auto;padding:7px 0;gap:0 10px}.ln i{grid-column:1/-1;height:8px;background:var(--ink);transition:width .25s ease-out}.ln i.c{background:var(--cash)}.ln i.p{background:var(--profit);outline:1.5px solid var(--ink)}
+</style>
+<nav aria-label="Bölümler / Sections"><div class="scroll">
+<a href="#videolar"><t-r>Videolar</t-r><e-n>Videos</e-n></a><a href="#plan"><t-r>Plan</t-r><e-n>Plan</e-n></a><a href="#fark"><t-r>Kâr ve nakit</t-r><e-n>Profit vs cash</e-n></a><a href="#kayit"><t-r>Çift taraflı kayıt</t-r><e-n>Double entry</e-n></a><a href="#tablolar"><t-r>Tablolar</t-r><e-n>Statements</e-n></a><a href="#duzeltme"><t-r>Düzeltmeler</t-r><e-n>Adjustments</e-n></a><a href="#cashflow">Cash flow</a><a href="#oran"><t-r>Oranlar</t-r><e-n>Ratios</e-n></a><a href="#sinav"><t-r>Sınav sorusu</t-r><e-n>Exam question</e-n></a><a href="#test"><t-r>Test</t-r><e-n>Quiz</e-n></a><a href="#sozluk"><t-r>Sözlük</t-r><e-n>Glossary</e-n></a><a href="#kaynak"><t-r>Kaynaklar</t-r><e-n>Sources</e-n></a>
+</div></nav>
+
+<style>
+.vd{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 26px}.vd li{grid-column:span 2;display:grid;gap:8px;align-content:start}.vd li:nth-child(-n+2){grid-column:span 3}.vd video{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#07130d;border:1.5px solid var(--line)}.vd .len{font-weight:800;white-space:nowrap}
+@media(max-width:800px){.vd li,.vd li:nth-child(-n+2){grid-column:1/-1}}
+.dl{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none;justify-self:start}.dl:hover{text-decoration:underline}
+</style>
+<section class="band" id="videolar"><div class="in">
+  <h2><t-r>Beş videoda konu anlatımı</t-r><e-n>The lessons in five videos</e-n></h2>
+  <p><t-r>Sesli anlatım Türkçe, altyazılı. Sırayla izle; her videonun içinde durup cevaplayacağın bir soru ya da deneyeceğin bir örnek var.</t-r><e-n>Narration and captions are in Turkish, with English terms on screen. Watch them in order.</e-n></p>
+  <ul class="vd"><li><video controls playsinline preload="none" poster="/test/muhasebe/video-1.jpg" width="1920" height="1080" aria-label="Video 1: Kâr başka, nakit başka"><source src="/test/muhasebe/video-1.mp4" type="video/mp4"></video><h3>1. <t-r>Kâr başka, nakit başka</t-r><e-n>Profit is not cash</e-n></h3><p><t-r>Kahve arabasının ilk yılında kâr ile nakit neden ayrılıyor?</t-r><e-n>Why profit and cash drift apart in the coffee cart’s first year.</e-n> <span class="len">3:04</span></p></li><li><video controls playsinline preload="none" poster="/test/muhasebe/video-2.jpg" width="1920" height="1080" aria-label="Video 2: Çift taraflı kayıt"><source src="/test/muhasebe/video-2.mp4" type="video/mp4"></video><h3>2. <t-r>Çift taraflı kayıt</t-r><e-n>Double entry</e-n></h3><p><t-r>DEAD CLIC, dört örnek kayıt ve T hesabı.</t-r><e-n>DEAD CLIC, four example entries and a T-account.</e-n> <span class="len">2:51</span></p></li><li><video controls playsinline preload="none" poster="/test/muhasebe/video-3.jpg" width="1920" height="1080" aria-label="Video 3: Tablolar ve düzeltmeler"><source src="/test/muhasebe/video-3.mp4" type="video/mp4"></video><h3>3. <t-r>Tablolar ve düzeltmeler</t-r><e-n>Statements and adjustments</e-n></h3><p><t-r>Gelir tablosu, bilanço, accrual, prepayment, amortisman ve stok.</t-r><e-n>Income statement, balance sheet, accruals, prepayments, depreciation and inventory.</e-n> <span class="len">2:58</span></p></li><li><video controls playsinline preload="none" poster="/test/muhasebe/video-4.jpg" width="1920" height="1080" aria-label="Video 4: Cash flow statement"><source src="/test/muhasebe/video-4.mp4" type="video/mp4"></video><h3>4. <t-r>Cash flow statement</t-r><e-n>Cash flow statement</e-n></h3><p><t-r>Kârdan nakde satır satır, eksik rakamı bulma ve tuzaklar.</t-r><e-n>From profit to cash line by line, missing figures and traps.</e-n> <span class="len">3:15</span></p></li><li><video controls playsinline preload="none" poster="/test/muhasebe/video-5.jpg" width="1920" height="1080" aria-label="Video 5: Oranlar ve sınav taktiği"><source src="/test/muhasebe/video-5.mp4" type="video/mp4"></video><h3>5. <t-r>Oranlar ve sınav taktiği</t-r><e-n>Ratios and exam technique</e-n></h3><p><t-r>Oranlar, başabaş noktası, Carillion vakası ve yazılı soru.</t-r><e-n>Ratios, break-even, the Carillion case and written answers.</e-n> <span class="len">2:38</span></p></li></ul>
+  <h3><t-r>Çalışma kitabı: boş tablolar, sınav sorusu ve cevap anahtarı</t-r><e-n>Workbook: blank tables, the exam question and an answer key</e-n></h3>
+  <a class="dl" href="/test/muhasebe/muhasebe-calisma-kitabi.pdf" download><t-r>PDF çalışma kitabını indir (18 sayfa)</t-r><e-n>Download the PDF workbook (18 pages, Turkish)</e-n></a>
+</div></section>
+<section class="band"><div class="in">
+  <h2><t-r>Bilanço her adımda dengede kalır</t-r><e-n>The balance sheet balances at every step</e-n></h2>
+  <p><t-r>Yukarıda işlemi değiştir, burası da değişir. Sol toplam her zaman sağ toplama eşittir: <b>Assets = Liabilities + Equity</b>. Kâr sağda, özkaynağın içinde birikir; nakit ise soldaki varlıklardan yalnızca biridir. İkisinin aynı şey olmamasının nedeni bu.</t-r><e-n>Change the transaction above and this moves too. The left total always equals the right: <b>Assets = Liabilities + Equity</b>. Profit builds up on the right, inside equity; cash is just one of the assets on the left. That is why they are not the same thing.</e-n></p>
+  <div class="eq" id="eq"></div>
+</div></section>
+
+<style>
+.plan li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;border-top:1.5px solid var(--line);align-items:start}
+.plan input{width:26px;height:26px;margin:9px;accent-color:var(--cash)}.plan label{padding-block:8px;cursor:pointer}.plan .num{padding-block:8px}
+</style>
+<section class="band black" id="plan"><div class="in">
+  <h2><t-r>14 günde 7 oturum</t-r><e-n>7 sessions over 14 days</e-n></h2>
+  <p><t-r>Plan iki yönteme dayanıyor: kendini test etmek ve çalışmayı günlere yaymak. Dunlosky ve ekibinin incelediği on teknik arasında en yüksek puanı bu ikisi aldı. Sınav daha yakınsa her gün bir oturum yap, sırayı bozma.</t-r><e-n>The plan rests on two methods: testing yourself and spreading study over days. They scored highest among the ten techniques reviewed by Dunlosky and colleagues. If the exam is closer, do one session a day and keep the order.</e-n></p>
+  <ul class="plan" id="pl"></ul>
+</div></section>
+
+<style>
+.why{display:grid;gap:0}.why li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:4px 18px;padding:13px 0;border-top:1.5px solid var(--line)}
+.why li:first-child{border:0;font-weight:800;padding-top:0}.why b{font-weight:800}
+@media(max-width:640px){.why li{grid-template-columns:1fr 1fr}.why li>:first-child{grid-column:1/-1}.why li:first-child>:first-child{display:none}}
+.dr li{padding:14px 0;border-top:1.5px solid var(--line);display:grid;gap:10px 24px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr)}.seg button{padding:8px 4px;margin-right:-1.5px;font-size:15px}
+.seg .ok{background:var(--cash);color:var(--on);opacity:1}.seg .no{background:var(--ink);color:var(--profit);opacity:1;text-decoration:line-through}
+.fb{grid-column:1/-1}.fb:empty{display:none}
+@media(min-width:820px){.dr li{grid-template-columns:minmax(0,1fr) 400px;align-items:center}}
+</style>
+<section class="band pink" id="fark"><div class="in">
+  <h2><t-r>Kâr bir hesaplamadır, nakit bankadaki paradır</t-r><e-n>Profit is a calculation, cash is money in the bank</e-n></h2>
+  <p><t-r>Kâr, <b>accruals</b> esasına göre ölçülür: gelir hak edildiğinde, gider kullanıldığında yazılır. Paranın ne zaman el değiştirdiği önemli değildir. Nakit akışı ise yalnızca paranın hareketine bakar. Fark beş yerden doğar:</t-r><e-n>Profit is measured on the <b>accruals</b> basis: income counts when it is earned, expenses when they are used up. When the money changes hands does not matter. Cash flow looks only at money moving. The gap comes from five places:</e-n></p>
+  <ul class="why" id="why"></ul>
+  <p><t-r>Sonuç: Brew Cart ilk yıl <b>£3,240 kâr</b> etti ama işini yürütürken <b>£1,700 nakit kaybetti</b>. Bankada para kalmasının tek nedeni ortağın koyduğu sermaye ve kredi.</t-r><e-n>The result: Brew Cart made <b>£3,240 profit</b> in year one, but running the business <b>used up £1,700 of cash</b>. There is money in the bank only because of the owner’s capital and the loan.</e-n></p>
+  <div><h3><t-r>Şimdi sen: bu işlem neyi değiştirir?</t-r><e-n>Your turn: what does this change?</e-n></h3><p id="ds"></p></div>
+  <ul class="dr" id="dr"></ul>
+</div></section>
+
+<style>
+.cl{display:grid;grid-template-columns:1fr 1fr}.cl>div{padding:18px;border:1.5px solid var(--ink)}.cl>div+div{border-left:0}.cl b{font-size:26px;font-weight:800;display:block;line-height:1.1;margin-bottom:8px}
+.t{border-top:2px solid var(--ink);display:grid;grid-template-columns:1fr 1fr}.t>div{padding:10px 12px 10px 0}.t>div+div{border-left:2px solid var(--ink);padding-left:12px}.t p{display:flex;justify-content:space-between;gap:8px}.t .s{border-top:1.5px solid var(--ink);margin-top:4px;font-weight:800}
+</style>
+<section class="band" id="kayit"><div class="in">
+  <h2><t-r>Her işlem iki yere yazılır</t-r><e-n>Every transaction is written twice</e-n></h2>
+  <p><t-r>Debit ve credit “iyi” ve “kötü” demek değildir; sol ve sağ demektir. Hangi hesabın hangi tarafta arttığını İngiltere’de <b>DEAD CLIC</b> ile ezberlerler:</t-r><e-n>Debit and credit do not mean good and bad; they mean left and right. In the UK the usual way to remember which side increases which account is <b>DEAD CLIC</b>:</e-n></p>
+  <div class="cl"><div><b>DEAD</b><t-r>Debit artırır:</t-r><e-n>Debits increase:</e-n><br>Expenses<br>Assets<br>Drawings</div><div><b>CLIC</b><t-r>Credit artırır:</t-r><e-n>Credits increase:</e-n><br>Liabilities<br>Income<br>Capital</div></div>
+  <div class="two">
+    <div style="display:grid;gap:12px;align-content:start"><h3><t-r>T hesabı: Trade receivables</t-r><e-n>T-account: Trade receivables</e-n></h3>
+      <div class="t"><div><p><span>Sales</span><b>12,000</b></p><p>&nbsp;</p><p class="s"><span></span>12,000</p><p><span>Balance b/d</span><b>8,000</b></p></div><div><p><span>Cash</span><b>4,000</b></p><p><span>Balance c/d</span><b>8,000</b></p><p class="s"><span></span>12,000</p></div></div>
+      <p><t-r>Müşteriler £12,000 borçlandı, £4,000 ödedi, yıl sonunda £8,000 kaldı. Bu £8,000 kârın içinde, ama bankada değil.</t-r><e-n>Customers owed £12,000, paid £4,000, and £8,000 is left at year end. That £8,000 is in profit but not in the bank.</e-n></p></div>
+    <div style="display:grid;gap:12px;align-content:start"><h3><t-r>Bank of England örneği: kredi neden iki kayıttır?</t-r><e-n>A Bank of England example: why a loan is two entries</e-n></h3>
+      <div class="t"><div><p><span><t-r>Bankanın varlığı</t-r><e-n>Bank’s asset</e-n></span></p><p><span>Loan to you</span><b>+100</b></p></div><div><p><span><t-r>Bankanın borcu</t-r><e-n>Bank’s liability</e-n></span></p><p><span>Your deposit</span><b>+100</b></p></div></div>
+      <p><t-r>Bank of England’ın anlatımıyla: banka hesabına £100 kredi yazdığında o para yeni yaratılmış olur. Banka açısından kredi varlık, senin mevduatın borçtur. Banka ekstrende bakiyenin “credit” görünmesinin nedeni de bu: ekstre bankanın defterinden yazılır, seninkinden değil.</t-r><e-n>As the Bank of England explains it, when a bank credits your account with a £100 loan, that money is newly created. For the bank the loan is an asset and your deposit is a liability. It is also why your statement shows a positive balance as “credit”: it is written from the bank’s books, not yours.</e-n></p></div>
+  </div>
+  <p><t-r><b>Alıştırma:</b> Kâğıda 14 işlemin kaydını yaz, sonra en üstteki araçta tek tek kontrol et. Her kayıtta debit toplamı credit toplamına eşit olmalı.</t-r><e-n><b>Practice:</b> write the entries for all 14 transactions on paper, then check them one by one in the tool at the top. In every entry, total debits must equal total credits.</e-n></p>
+</div></section>
+
+<style>
+.st{display:grid;align-content:start}.st h3{margin-bottom:10px}.st div{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-top:1px solid var(--line)}.st .s{font-weight:800;border-top:2px solid var(--ink)}.st .h{font-weight:800;border:0;padding-top:14px}.st .k{background:var(--profit);color:var(--on);margin-inline:-8px;padding-inline:8px}.st .n{background:var(--cash);color:var(--on);margin-inline:-8px;padding-inline:8px}
+</style>
+<section class="band" id="tablolar" style="padding-top:0"><div class="in">
+  <h2><t-r>İki tablo: biri film, biri fotoğraf</t-r><e-n>Two statements: one is a film, one is a photo</e-n></h2>
+  <p><t-r>Income statement bir <b>dönemi</b> anlatır (“for the year ended”). Statement of financial position, yani balance sheet, bir <b>günü</b> gösterir (“as at”). Sınavda başlığı yanlış yazmak kolay puan kaybıdır. Yıl kârı, bilançodaki retained earnings’e akar; iki tabloyu bağlayan satır odur.</t-r><e-n>The income statement covers a <b>period</b> (“for the year ended”). The statement of financial position, or balance sheet, shows one <b>day</b> (“as at”). Getting the heading wrong is an easy way to lose marks. Profit for the year flows into retained earnings; that line links the two.</e-n></p>
+  <div class="two"><div class="st" id="is"></div><div class="st" id="bs"></div></div>
+  <p><t-r><b>Tuzak:</b> Araba alımı (£8,000) income statement’ta yok. Birden fazla yıl kullanılacak şeye yapılan harcama <b>capital expenditure</b>’dır, bilançoya girer ve amortismanla yıllara yayılır. Kira gibi o yıl tükenen harcama ise <b>revenue expenditure</b>’dır.</t-r><e-n><b>Trap:</b> the £8,000 cart is not in the income statement. Spending on something used for more than one year is <b>capital expenditure</b>; it goes on the balance sheet and is spread by depreciation. Spending used up in the year, like rent, is <b>revenue expenditure</b>.</e-n></p>
+</div></section>
+
+<style>
+.ad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 44px}.ad li{padding:18px 0;border-top:1.5px solid var(--line);display:grid;gap:8px;align-content:start}.ad .e{font-weight:700}
+</style>
+<section class="band pink" id="duzeltme"><div class="in">
+  <h2><t-r>Yıl sonu düzeltmeleri kârı değiştirir, nakdi değiştirmez</t-r><e-n>Year-end adjustments change profit, never cash</e-n></h2>
+  <p><t-r>Sınavların klasik konusu. Her düzeltmede aynı soruyu sor: “Bu yıl gerçekte ne kadarı kullanıldı?”</t-r><e-n>A classic exam topic. For each adjustment ask the same question: “How much was really used up this year?”</e-n></p>
+  <ul class="ad" id="ad"></ul>
+</div></section>
+
+<style>
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));border:2px solid var(--on)}.bk>div{padding:18px;outline:1px solid var(--on)}.bk b{font-size:30px;font-weight:800;display:block;line-height:1.2}
+.wf li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:10px 0;border-top:1.5px solid var(--line)}.wf .s{font-weight:800;border-top:2px solid var(--on)}.wf .m{color:var(--mut);font-weight:400}.wf .b{grid-column:1/-1;height:10px;position:relative}.wf .b i{position:absolute;top:0;bottom:0;background:var(--on)}.wf .b i.neg{background:none;border:2px solid var(--on)}
+@media(min-width:820px){.wf li{grid-template-columns:minmax(0,1fr) 110px 330px;align-items:center}.wf .b{grid-column:3;grid-row:1;height:22px}}
+.f3{display:grid;gap:14px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.f3 b{display:block}
+</style>
+<section class="band green" id="cashflow"><div class="in">
+  <h2><t-r>Nakit akış tablosu üç kutudan oluşur</t-r><e-n>The cash flow statement has three boxes</e-n></h2>
+  <div class="bk">
+    <div><h3>Operating</h3><b>−£1,700</b><t-r>Günlük iş: müşteriden tahsilat, tedarikçiye, çalışana, vergiye ödeme.</t-r><e-n>The day-to-day business: cash from customers, to suppliers, staff and tax.</e-n></div>
+    <div><h3>Investing</h3><b>−£8,000</b><t-r>Uzun ömürlü varlık alımı ve satışı. Burada: kahve arabası.</t-r><e-n>Buying and selling long-term assets. Here: the cart.</e-n></div>
+    <div><h3>Financing</h3><b>+£16,000</b><t-r>Ortaklar ve bankalar: hisse ihracı, kredi, geri ödeme, temettü.</t-r><e-n>Owners and lenders: share issues, loans, repayments, dividends.</e-n></div>
+  </div>
+  <p><t-r>−1,700 − 8,000 + 16,000 = <b>+£6,300</b>. Bilançodaki nakitle aynı. Açılış nakdi sıfırdı.</t-r><e-n>−1,700 − 8,000 + 16,000 = <b>+£6,300</b>, the same as cash on the balance sheet. Opening cash was zero.</e-n></p>
+  <h3><t-r>Indirect method: kârdan nakde yürüyüş</t-r><e-n>Indirect method: walking from profit to cash</e-n></h3>
+  <ul class="wf" id="wf"></ul>
+  <div class="two">
+    <div style="display:grid;gap:8px;align-content:start"><h3><t-r>Ezberlenecek tek kural</t-r><e-n>The one rule to memorise</e-n></h3><p><t-r><b>Varlık arttıysa nakit azalır. Borç arttıysa nakit artar.</b> Receivables ve inventory artışı eksi, payables ve accruals artışı artı yazılır. Azalışlarda işaret tersine döner.</t-r><e-n><b>Asset up, cash down. Liability up, cash up.</b> Increases in receivables and inventory are deducted; increases in payables and accruals are added. Decreases flip the sign.</e-n></p></div>
+    <div style="display:grid;gap:8px;align-content:start"><h3>Direct method</h3><p><t-r>Aynı sonuca doğrudan gider: müşterilerden 22,000 − tedarikçi 9,000 − ücret 8,200 − kira 5,000 − elektrik 900 = −1,100. Faizden (600) sonra −1,700. Yöntem değişir, operating toplamı değişmez.</t-r><e-n>Gets to the same place directly: from customers 22,000 − suppliers 9,000 − wages 8,200 − rent 5,000 − electricity 900 = −1,100. After interest (600), −1,700. The method changes, the operating total does not.</e-n></p></div>
+  </div>
+  <h3><t-r>Verilmeyen rakamı bulma: açılış + artış − azalış = kapanış</t-r><e-n>Finding the missing figure: opening + increases − decreases = closing</e-n></h3>
+  <div class="f3">
+    <p><b>Tax paid</b>500 + 900 (charge) − <u>800</u> = 600</p>
+    <p><b>Purchase of PPE</b>20,000 + <u>12,000</u> − 3,000 (depreciation) − 2,000 (disposal, carrying amount) = 27,000</p>
+    <p><b>Dividends paid</b>10,000 + 6,000 (profit) − <u>2,500</u> = 13,500</p>
+  </div>
+  <p class="rule" style="padding-top:18px;max-width:none"><t-r><b>Format değişiyor, hocaya sor.</b> IFRS 18, 1 Ocak 2027’de veya sonrasında başlayan dönemlerde geçerli. Indirect method artık operating profit’ten başlayacak; çoğu şirkette ödenen faiz ve temettü financing’e, alınan faiz ve temettü investing’e gidecek. Bu sayfa hâlâ yaygın öğretilen düzeni kullanıyor: profit before tax’ten başla, ödenen faizi operating’de göster.</t-r><e-n><b>The format is changing, so ask your lecturer.</b> IFRS 18 applies to periods beginning on or after 1 January 2027. The indirect method will start from operating profit; for most companies interest and dividends paid go to financing, and those received to investing. This page uses the layout still widely taught: start from profit before tax and show interest paid in operating.</e-n></p>
+</div></section>
+
+<style>
+.ra li{display:grid;grid-template-columns:minmax(0,1.5fr) 1fr 1fr;gap:2px 16px;padding:13px 0;border-top:1.5px solid var(--line)}.ra li:first-child{border:0;font-weight:800;padding-top:0}.ra b{font-weight:800}.ra .v{text-align:right;font-weight:800;font-size:20px}.ra .m{grid-column:1/-1;color:var(--mut)}
+@media(min-width:900px){.ra li{grid-template-columns:270px 100px 100px minmax(0,1fr);align-items:baseline}.ra .m{grid-column:4;padding-left:24px}}
+.be{border:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.be>div{padding:20px;outline:.75px solid var(--ink)}.be b{font-size:32px;font-weight:800;display:block;line-height:1.15}
+</style>
+<section class="band" id="oran"><div class="in">
+  <h2><t-r>Oranlar rakamı yoruma çevirir</t-r><e-n>Ratios turn numbers into a judgement</e-n></h2>
+  <p><t-r>Hesaplamak puanın bir kısmı; asıl puan “neden değişti ve ne anlama geliyor” cümlesinde. Yıl 2 rakamları aşağıdaki sınav sorusundan geliyor.</t-r><e-n>Calculating is only part of the marks; the rest is in “why did it change and what does it mean”. Year 2 figures come from the exam question below.</e-n></p>
+  <ul class="ra" id="ra"></ul>
+  <p><t-r><b>Bank of England bağlantısı:</b> Banka, şirketlerin borç yükünü izlerken interest cover’a (ICR) bakıyor ve 2.5’in altını düşük sayıyor. Kendi analizine göre 2022’de borçla ağırlıklandırılmış pay %45’ti. Brew Cart 7.7 ile rahat.</t-r><e-n><b>Bank of England link:</b> the Bank tracks interest cover (ICR) to judge how stretched companies are, and treats anything below 2.5 as low. In its own analysis the debt-weighted share was 45% in 2022. Brew Cart is comfortable at 7.7.</e-n></p>
+  <h3><t-r>Management accounting: kaç kahve satarsak başa baş?</t-r><e-n>Management accounting: how many coffees to break even?</e-n></h3>
+  <div class="be">
+    <div>Contribution<b>£2</b><t-r>Fiyat £3 − değişken maliyet £1. Her kahve sabit giderlere £2 katkı verir.</t-r><e-n>Price £3 − variable cost £1. Each coffee contributes £2 to fixed costs.</e-n></div>
+    <div>Break-even<b>7,700</b><t-r>Sabit gider £15,400 ÷ £2. Bu adedin altında faaliyet zararı var.</t-r><e-n>Fixed costs £15,400 ÷ £2. Below this there is an operating loss.</e-n></div>
+    <div>Margin of safety<b>23%</b><t-r>Satılan 10,000 adet, (10,000 − 7,700) ÷ 10,000. Satış bu kadar düşerse kâr sıfırlanır.</t-r><e-n>10,000 sold, (10,000 − 7,700) ÷ 10,000. Sales can fall this much before profit is zero.</e-n></div>
+  </div>
+</div></section>
+
+<style>
+.ca{display:grid;gap:16px}.ca div{display:grid;gap:4px}.ca i{display:block;height:44px}.ca b{font-size:26px;font-weight:800}
+</style>
+<section class="band black"><div class="in">
+  <h2><t-r>Gerçek vaka: Carillion</t-r><e-n>Real case: Carillion</e-n></h2>
+  <p><t-r>İngiliz inşaat ve hizmet devi Ocak 2018’de battı. 2012–2016 arasında kâr açıkladı, ama kârın büyük kısmı nakde dönmedi. Aradaki farka rağmen temettü dağıtmaya devam etti.</t-r><e-n>The British construction and services giant collapsed in January 2018. From 2012 to 2016 it reported profits, but most of that profit never became cash. It kept paying shareholders anyway.</e-n></p>
+  <div class="ca">
+    <div><span><t-r>Vergi sonrası kâr, 2012–2016 toplamı</t-r><e-n>Post-tax profit, 2012–2016 total</e-n> <b>£669m</b></span><i style="background:var(--profit);width:100%"></i></div>
+    <div><span><t-r>Net operating cash flow</t-r><e-n>Net operating cash flow</e-n> <b>£166m</b></span><i style="background:var(--cash);width:24.9%"></i></div>
+    <div><span><t-r>Hissedarlara ödenen</t-r><e-n>Paid to shareholders</e-n> <b>£398m</b></span><i style="border:2px solid #effaf4;width:59.6%"></i></div>
+  </div>
+  <p><t-r>Avam Kamarası Kütüphanesi’ne göre şirket, para gelmeden iyimser sözleşme tahminlerine dayanarak kâr yazdı; tedarikçi ödemelerini uzatarak da fiilen borçlandı. Yazılı soruda örnek olarak kullan: “profit was recognised on optimistic contract estimates, while operating cash lagged behind”.</t-r><e-n>According to the House of Commons Library, it booked profit on optimistic contract forecasts before the money arrived, and stretched supplier payments, which is borrowing in all but name. Use it in written answers: “profit was recognised on optimistic contract estimates, while operating cash lagged behind”.</e-n></p>
+  <small><t-r>Rakamlar şirketin ilk açıkladığı haliyle, Parlamento’ya sunulan yazılı kanıttan (LCC0043).</t-r><e-n>Figures as originally reported, from written evidence to Parliament (LCC0043).</e-n></small>
+</div></section>
+
+<style>
+table{border-collapse:collapse;width:100%}th,td{padding:7px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}th{border:0;font-weight:800}td:not(:last-child),th:not(:last-child){padding-right:10px}td.num,th.num{text-align:right;padding-left:6px}tr.s td{font-weight:800;border-top:2px solid var(--ink)}
+.xf .h{font-weight:800;padding:18px 0 4px}.xr{display:grid;grid-template-columns:minmax(0,1fr) 44px 104px;gap:6px 0;align-items:center;padding:6px 0;border-top:1px solid var(--line)}.xr label{padding-right:10px}.xr.s{font-weight:800;border-top:2px solid var(--ink)}
+.xr input{height:44px;width:100%;border:1.5px solid var(--ink);background:var(--bg);font-size:16px;padding:0 10px;text-align:right}.xr button{padding:0;border-right:0;font-size:20px}.xr p{grid-column:1/-1;font-weight:400}.xr p:empty{display:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.good{color:var(--good);font-weight:800}.bad{color:var(--bad);font-weight:800}
+</style>
+<section class="band" id="sinav"><div class="in">
+  <h2><t-r>Sınav sorusu: Yıl 2 nakit akış tablosu</t-r><e-n>Exam question: the Year 2 cash flow statement</e-n></h2>
+  <p><t-r>Soru İngilizce, çünkü sınav İngilizce. Telefonu sessize al, 35 dakika kur, önce kâğıtta çöz. Sonra rakamlarını gir; yanlış satırda nedenini söyler, işareti ters yazdıysan onu da ayrıca belirtir.</t-r><e-n>Silence your phone, set 35 minutes and solve it on paper first. Then enter your figures; a wrong line tells you why, and tells you separately if only the sign is wrong.</e-n></p>
+  <div class="two" lang="en">
+    <div style="display:grid;gap:22px;align-content:start">
+      <p><b>Brew Cart Ltd: prepare the statement of cash flows for Year 2 using the indirect method, starting from profit before tax.</b></p>
+      <table id="xb"></table><table id="xi"></table>
+      <div><b>Notes</b><p>1. Equipment with a carrying amount of £1,000 was sold for £1,300 cash.</p><p>2. All other equipment movements are additions paid in cash, and depreciation of £2,500.</p><p>3. The interest charge was paid in full. A dividend was paid during the year.</p></div>
+    </div>
+    <div class="xf"><div id="xf"></div><div class="row" style="margin-top:18px"><button id="xc" class="main"><t-r>Kontrol et</t-r><e-n>Check</e-n></button><button id="xs"><t-r>Çözümü göster</t-r><e-n>Show solution</e-n></button><button id="xr"><t-r>Temizle</t-r><e-n>Clear</e-n></button></div><p id="xm" aria-live="polite" style="margin-top:12px;font-weight:700"></p></div>
+  </div>
+</div></section>
+
+<style>
+details{border-top:1.5px solid var(--line)}details:last-child{border-bottom:1.5px solid var(--line)}summary{cursor:pointer;padding:15px 0;font-weight:800;min-height:48px}details>div{padding:0 0 20px;display:grid;gap:10px}
+</style>
+<section class="band pink"><div class="in">
+  <h2><t-r>Yazılı sorular ve örnek cevaplar</t-r><e-n>Written questions and model answers</e-n></h2>
+  <p><t-r>Önce kendi cevabını yaz, sonra aç. Kalıp hep aynı: tanımla, nedeni açıkla, rakamla örnekle, sonucu söyle. Puanlar temsilî.</t-r><e-n>Write your own answer first, then open. The pattern is always the same: define, explain why, give a number, say what follows. Marks are indicative.</e-n></p>
+  <div lang="en">
+  <details><summary>Explain why a profitable company can run out of cash. (10 marks)</summary><div>
+    <p>Profit is income earned less expenses incurred in a period, measured on the accruals basis. Cash flow is money actually received and paid. The two differ in timing and in what they include.</p>
+    <p>First, credit sales raise profit before customers pay. Brew Cart earned £3,240 after tax in Year 1, but £8,000 of its sales were still uncollected. Second, buying inventory and paying rent in advance use cash before any expense is recorded. Third, capital expenditure (£8,000 for the cart) leaves the bank at once but reaches profit slowly, as depreciation. Fourth, loan repayments and dividends use cash without ever being expenses.</p>
+    <p>Fast growth makes this worse, because receivables and inventory grow before the cash arrives. Carillion reported £669m of post-tax profit over 2012–2016 but only £166m of net operating cash flow, and collapsed in January 2018.</p>
+    <p>A company fails when it cannot pay its debts as they fall due, so users should read the cash flow statement alongside the income statement.</p></div></details>
+  <details><summary>Why is depreciation added back under the indirect method? Does it generate cash? (4 marks)</summary><div>
+    <p>Depreciation is an expense, so it has reduced profit, but no cash was paid when it was recorded. The cash left when the asset was bought and appears under investing activities. Adding it back removes a non-cash item from profit.</p>
+    <p>It does not generate cash. If the depreciation charge doubled, profit would fall and the add-back would rise by the same amount, leaving operating cash flow before tax unchanged.</p></div></details>
+  <details><summary>Comment on Brew Cart’s performance and liquidity in Year 2 compared with Year 1. (6 marks)</summary><div>
+    <p>Performance improved. Revenue rose 40% to £42,000 and the operating margin rose from 15.3% to 17.9%, because fixed costs grew more slowly than sales. The gross margin was unchanged at 66.7%, so the gain came from overheads, not pricing. About £300 of operating profit was a one-off gain on disposal.</p>
+    <p>Operating cash flow turned from −£1,700 to +£7,590, as receivables grew by only £1,500 against £8,000 in Year 1. The current ratio fell from 4.3 to 3.6 but remains high. Credit customers still take about 193 days to pay, so tighter credit control is the clearest way to release cash.</p></div></details>
+  </div>
+</div></section>
+
+<style>
+.qz{border:1.5px solid var(--ink);padding:clamp(18px,3vw,34px);display:grid;gap:16px;max-width:820px}.qz .o{display:grid;gap:10px}.qz .o button{text-align:left;font-weight:500;padding:12px 16px;opacity:1}.qz .o .ok{background:var(--cash);color:var(--on);font-weight:800}.qz .o .no{background:var(--profit);color:var(--on);text-decoration:line-through}
+.pg{height:10px;border:1.5px solid var(--ink)}.pg i{display:block;height:100%;background:var(--cash);transition:width .25s ease-out}
+</style>
+<section class="band" id="test"><div class="in">
+  <h2><t-r>16 soruluk test</t-r><e-n>16-question quiz</e-n></h2>
+  <p><t-r>Yanlış yaptığın soru sona eklenir ve doğru yapana kadar geri gelir. Sorular sınav diliyle İngilizce, açıklamalar Türkçe.</t-r><e-n>A question you get wrong goes to the back of the queue and returns until you get it right.</e-n></p>
+  <div class="qz" id="qz"></div>
+</div></section>
+
+<section class="band" id="sozluk" style="padding-top:0"><div class="in">
+  <h2><t-r>Aynı şeyin iki adı var</t-r><e-n>Two names for the same thing</e-n></h2>
+  <p><t-r>İngiltere’de ders kitabı ve hoca IFRS adlarını da eski İngiliz adlarını da kullanabilir. İkisini de tanı.</t-r><e-n>UK textbooks and lecturers may use the IFRS name or the older British one. Recognise both.</e-n></p>
+  <table id="gl"></table>
+</div></section>
+
+<style>.src li{padding:14px 0;border-top:1.5px solid var(--line);display:grid;gap:2px 28px}.src a{font-weight:800;padding-block:4px}@media(min-width:820px){.src li{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}</style>
+<section class="band green" id="kaynak"><div class="in">
+  <h2><t-r>Kaynaklar ve sıradaki adım</t-r><e-n>Sources and where to go next</e-n></h2>
+  <p><t-r>Konu sırası için Oxford University Press ders kitabı, yöntem için ACCA ve IFRS, gerçek örnekler için Bank of England ve Parlamento kullanıldı. Anlatım ve sorular bu sayfaya özgü. Oxford’un kendi ders notları herkese açık olarak bulunamadı. Kitap Oxford University Press’ten; yazarı Peter Scott, De Montfort University’nin eski hocası.</t-r><e-n>The topic order follows an Oxford University Press textbook, the method follows ACCA and IFRS, and the real examples come from the Bank of England and Parliament. The explanations and questions are original to this page. No public lecture notes from Oxford itself were found. The book is published by Oxford University Press; its author, Peter Scott, taught at De Montfort University.</e-n></p>
+  <ul class="src" id="src"></ul>
+  <a class="stamp" href="https://ozmira.app/tr/"><svg viewBox="0 0 200 200" width="30" height="30" aria-hidden="true"><g transform="translate(14 -14)" fill="none" stroke="currentColor" stroke-width="12"><circle cx="86" cy="114" r="78" opacity=".45"/><circle cx="100" cy="100" r="46" opacity=".8"/><circle cx="114" cy="86" r="16" fill="currentColor" stroke="none"/></g></svg><span><t-r>Ozmira tarafından yapılmıştır</t-r><e-n>Made by Ozmira</e-n></span></a>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),L=(t,e)=>`<t-r>${t}</t-r><e-n>${e}</e-n>`,N=n=>Math.abs(n).toLocaleString('en-GB'),F=n=>(n<0?'−':'')+'£'+N(n),D=n=>(n<0?'−':'+')+'£'+N(n);
+const KEY='muhasebe-v1';
+/* accounts: assets eq inv rec pre cash | liabilities loan pay acc tax | equity sh, profit pl */
+const EV=[
+[['Hisse ihracı: £10,000','Share issue: £10,000'],['Ortak şirkete para koydu. Bu gelir değil, sermaye: nakit artar, kâr değişmez.','The owner puts money in. It is capital, not income: cash rises, profit does not.'],[['Dr','Cash',10000],['Cr','Share capital',10000]],{cash:10000,sh:10000}],
+[['Banka kredisi: £6,000','Bank loan: £6,000'],['Para geldi ama geri ödenecek. Karşısında borç var, bu yüzden kâr değil.','Money comes in but must be paid back. There is a debt against it, so it is not profit.'],[['Dr','Cash',6000],['Cr','Loan',6000]],{cash:6000,loan:6000}],
+[['Kahve arabası: £8,000 nakit','Coffee cart: £8,000 cash'],['Bir varlık (nakit) başka bir varlığa (ekipman) dönüştü. Gider hemen yazılmaz, 4 yıla yayılacak.','One asset (cash) becomes another (equipment). No expense yet; it will be spread over 4 years.'],[['Dr','Equipment',8000],['Cr','Cash',8000]],{eq:8000,cash:-8000}],
+[['Stok alımı: £12,000 veresiye','Inventory bought: £12,000 on credit'],['Kahve ve bardak geldi, para henüz çıkmadı. Ne kâr ne nakit değişir.','Coffee and cups arrive, no money leaves yet. Neither profit nor cash changes.'],[['Dr','Inventory',12000],['Cr','Trade payables',12000]],{inv:12000,pay:12000}],
+[['Satış: £30,000 (£12,000’i veresiye)','Sales: £30,000 (£12,000 on credit)'],['Gelirin tamamı kâra yazılır, ama bankaya yalnızca £18,000 girer. Kalan £12,000 müşterilerin borcu.','All the revenue counts in profit, but only £18,000 reaches the bank. Customers owe the other £12,000.'],[['Dr','Cash',18000],['Dr','Trade receivables',12000],['Cr','Revenue',30000]],{cash:18000,rec:12000,pl:30000}],
+[['Satılan malın maliyeti: £10,000','Cost of sales: £10,000'],['Yalnızca satılan stok gider olur. Rafta kalan £2,000 bilançoda bekler.','Only inventory that was sold becomes an expense. The £2,000 left on the shelf waits on the balance sheet.'],[['Dr','Cost of sales',10000],['Cr','Inventory',10000]],{inv:-10000,pl:-10000}],
+[['Ücretler: £8,200 nakit','Wages: £8,200 cash'],['En basit durum: bu yılın gideri bu yıl ödendi. Kâr ve nakit birlikte azalır.','The simplest case: this year’s cost is paid this year. Profit and cash fall together.'],[['Dr','Wages',8200],['Cr','Cash',8200]],{cash:-8200,pl:-8200}],
+[['Kira: 15 ay için £5,000 ödendi','Rent: £5,000 paid for 15 months'],['Bu yıla düşen 12 ay £4,000. Kalan 3 ayın £1,000’i prepayment, yani varlık.','The 12 months of this year cost £4,000. The other 3 months, £1,000, are a prepayment: an asset.'],[['Dr','Rent expense',4000],['Dr','Prepayments',1000],['Cr','Cash',5000]],{cash:-5000,pre:1000,pl:-4000}],
+[['Elektrik: £1,200 kullanıldı, £900 ödendi','Electricity: £1,200 used, £900 paid'],['Fatura gelmese de kullanılan elektrik bu yılın gideri. Ödenmeyen £300 accrual, yani borç.','Electricity used is this year’s cost even without a bill. The unpaid £300 is an accrual: a liability.'],[['Dr','Electricity',1200],['Cr','Cash',900],['Cr','Accruals',300]],{cash:-900,acc:300,pl:-1200}],
+[['Müşteriden tahsilat: £4,000','Collected from customers: £4,000'],['Nakit artar ama kâr değişmez, çünkü gelir satış anında yazılmıştı. İki kez sayılmaz.','Cash rises but profit does not, because the revenue was counted at the sale. It is never counted twice.'],[['Dr','Cash',4000],['Cr','Trade receivables',4000]],{cash:4000,rec:-4000}],
+[['Tedarikçiye ödeme: £9,000','Paid to suppliers: £9,000'],['Eski borç kapanıyor. Nakit azalır, kâr aynı kalır.','An old debt is settled. Cash falls, profit stays the same.'],[['Dr','Trade payables',9000],['Cr','Cash',9000]],{cash:-9000,pay:-9000}],
+[['Kredi faizi: £600 ödendi','Loan interest: £600 paid'],['Kredinin ana parası gider değil, faizi giderdir. Hem kâr hem nakit azalır.','The loan principal is not an expense, but the interest is. Profit and cash both fall.'],[['Dr','Finance cost',600],['Cr','Cash',600]],{cash:-600,pl:-600}],
+[['Amortisman: £2,000','Depreciation: £2,000'],['£8,000 ÷ 4 yıl. Araba eskidikçe maliyeti kâra yansır, ama bugün kasadan para çıkmaz.','£8,000 ÷ 4 years. The cart’s cost reaches profit as it wears out, but no money leaves today.'],[['Dr','Depreciation expense',2000],['Cr','Accumulated depreciation',2000]],{eq:-2000,pl:-2000}],
+[['Kurumlar vergisi: £760','Corporation tax: £760'],['Kârın %19’u gider yazıldı, gelecek yıl ödenecek. Yıl sonu: kâr £3,240, nakit £6,300.','19% of profit is charged now and paid next year. Year end: profit £3,240, cash £6,300.'],[['Dr','Tax expense',760],['Cr','Tax payable',760]],{tax:760,pl:-760}]
+];
+const ACC={cash:['Nakit','Cash','c'],eq:['Ekipman (net)','Equipment (net)'],inv:['Stok','Inventory'],rec:['Ticari alacaklar','Trade receivables'],pre:['Peşin ödenen gider','Prepayments'],loan:['Kredi','Loan'],pay:['Ticari borçlar','Trade payables'],acc:['Tahakkuk eden gider','Accruals'],tax:['Vergi borcu','Tax payable'],sh:['Sermaye','Share capital'],pl:['Birikmiş kâr','Retained profit','p']};
+const at=n=>{const b={};for(const k in ACC)b[k]=0;EV.slice(0,n).forEach(e=>{for(const k in e[3])b[k]+=e[3][k]});return b},HIST=EV.map((_,i)=>at(i+1)),MAX=30000;
+let S={en:false,step:5,plan:{},dr:{},x:{},q:null};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const lang=()=>{document.documentElement.classList.toggle('en',S.en);document.documentElement.lang=S.en?'en':'tr';$('ltr').setAttribute('aria-pressed',!S.en);$('len').setAttribute('aria-pressed',S.en)};
+
+function machine(){
+  const n=S.step,b=HIST[n-1],p=n>1?HIST[n-2]:at(0),e=EV[n-1];
+  $('step').value=n;$('prev').disabled=n<2;$('next').disabled=n>13;
+  $('et').innerHTML=n+'. '+L(...e[0]);$('ex').innerHTML=L(...e[1]);
+  $('ej').innerHTML=e[2].map(r=>`<b>${r[0]}</b><span>${r[1]}</span><span class="num">${N(r[2])}</span>`).join('');
+  for(const [k,v,d,g] of [['pl','vp','dp','bp'],['cash','vc','dc','bc']]){
+    $(v).textContent=F(b[k]);const c=b[k]-p[k];$(d).innerHTML=c?D(c):L('değişmedi','no change');
+    $(g).innerHTML=HIST.map((h,i)=>`<i class="${i==n-1?'now':''}" style="height:${i<n?Math.max(h[k]/MAX*100,h[k]?1:0):0}%"></i>`).join('')}
+  const col=(ks,t)=>{const s=ks.reduce((a,k)=>a+b[k],0);return `<div><div class="tot"><span>${t}</span><b>${F(s)}</b></div>`+ks.map(k=>`<div class="ln"><span>${L(ACC[k][0],ACC[k][1])}</span><span class="num">${F(b[k])}</span><i class="${ACC[k][2]||''}" style="width:${b[k]/MAX*100}%"></i></div>`).join('')+'</div>'};
+  $('eq').innerHTML=col(['cash','eq','inv','rec','pre'],'Assets')+col(['loan','pay','acc','tax','sh','pl'],'Liabilities + Equity');
+}
+
+const PLAN=[[1,60,'Video 1’i izle, üstteki aracı 14 adım ilerlet, sonra “Kâr ve nakit” alıştırması','Step through the tool at the top, then the “Profit vs cash” exercise'],[2,60,'Video 2, ardından 14 kaydı ezberden kâğıda yaz, kontrol et','Double entry: write all 14 entries from memory, then check'],[4,60,'Video 3, ardından Yıl 1 tablolarını boş kâğıtta yeniden kur','Statements and adjustments: rebuild the Year 1 statements on blank paper'],[6,75,'Video 4, ardından £4,000 kârdan −£1,700 nakde tek başına yürü','Cash flow: walk from £4,000 profit to −£1,700 cash on your own'],[8,60,'Video 5, ardından formülleri bakmadan yaz, her birine bir yorum cümlesi ekle','Ratios and break-even: write the formulas without looking, add one sentence of comment to each'],[11,75,'Süre tutarak sınav sorusu, ardından üç yazılı soru','The exam question against the clock, then the three written questions'],[14,60,'Test, eski hatalar ve okulun past paper’ı','Quiz, old mistakes and a past paper from your university']];
+$('pl').innerHTML=PLAN.map((p,i)=>`<li><input type="checkbox" id="p${i}"><label for="p${i}"><b>${L(p[0]+'. gün','Day '+p[0])}</b><br>${L(p[2],p[3])}</label><span class="num">${p[1]} ${L('dk','min')}</span></li>`).join('');
+
+const WHY=[['','Kârda','In profit','Nakitte','In cash'],['<b>Credit sales</b>','Satış anında £12,000','£12,000 at the sale','Şimdilik £4,000','Only £4,000 so far','Veresiye satış','Selling on credit'],['<b>Inventory</b>','Satılan £10,000','£10,000 sold','Tedarikçiye £9,000','£9,000 to suppliers','Stok alımı','Buying stock'],['<b>Accruals, prepayments</b>','Kullanılan £5,200','£5,200 used','Ödenen £5,900','£5,900 paid','Kira ve elektrik','Rent and electricity'],['<b>Capital expenditure</b>','Amortisman £2,000','Depreciation £2,000','Tamamı £8,000','All £8,000','Araba alımı','Buying the cart'],['<b>Financing</b>','Sıfır','Nothing','+£16,000','+£16,000','Sermaye ve kredi','Capital and loan']];
+$('why').innerHTML=WHY.map(w=>`<li><span>${w[0]}${w[5]?'<br>'+L(w[5],w[6]):''}</span><span>${L(w[1],w[2])}</span><span>${L(w[3],w[4])}</span></li>`).join('');
+
+/* 0 profit, 1 cash, 2 both, 3 neither */
+const DR=[['Veresiye satış yapıldı','A sale is made on credit',0,'Gelir bugün, para sonra.','Revenue today, money later.'],['Müşteri geçen ayki faturayı ödedi','A customer pays last month’s invoice',1,'Gelir geçen ay yazılmıştı; şimdi alacak nakde döndü.','The revenue was counted last month; a receivable turns into cash.'],['Bu ayın ücretleri nakit ödendi','This month’s wages are paid in cash',2,'Aynı dönemin gideri ve ödemesi.','Expense and payment in the same period.'],['Makineye amortisman ayrıldı','Depreciation is charged on a machine',0,'Gider var, ödeme yok.','An expense with no payment.'],['Bankadan kredi alındı','A bank loan is received',1,'Nakit ve borç birlikte arttı; gelir değil.','Cash and debt rise together; it is not income.'],['Veresiye stok alındı','Inventory is bought on credit',3,'Stok ve borç arttı. Kâr satışta, nakit ödemede değişecek.','Inventory and payables rise. Profit moves at the sale, cash at payment.'],['Ortaklara temettü ödendi','A dividend is paid to shareholders',1,'Temettü gider değildir; kârın dağıtılmasıdır ve özkaynaktan düşer.','A dividend is not an expense; it distributes profit and comes out of equity.'],['Batık bir müşterinin borcu silindi','A bankrupt customer’s debt is written off',0,'Alacak gidere döner. Zaten gelmemiş para bir kez daha çıkmaz.','The receivable becomes an expense. No cash moves, because it never came in.'],['Gelecek yılın kirası peşin ödendi','Next year’s rent is paid in advance',1,'Prepayment: şimdilik varlık, gelecek yıl gider.','A prepayment: an asset now, an expense next year.'],['Kredinin ana parası geri ödendi','Loan principal is repaid',1,'Borç azaldı. Yalnızca faiz gider yazılır.','The debt falls. Only interest is an expense.'],['Makine nakit alındı','A machine is bought for cash',1,'Alındığı gün varlık olur; kâra amortismanla girer.','It becomes an asset on the day; it reaches profit through depreciation.'],['Bu ayın faizi ödendi','This month’s interest is paid',2,'Dönemin finansman gideri ve nakit çıkışı.','A finance cost of the period and a cash payment.']];
+const OP=[['Kâr','Profit'],['Nakit','Cash'],['İkisi','Both'],['Hiçbiri','Neither']];
+function drill(){
+  $('dr').innerHTML=DR.map((d,i)=>{const a=S.dr[i];return `<li><b>${L(d[0],d[1])}</b><div class="seg" role="group">${OP.map((o,j)=>`<button data-i="${i}" data-j="${j}" ${a!=null?'disabled':''} class="${a!=null&&j==d[2]?'ok':a===j?'no':''}">${L(...o)}</button>`).join('')}</div><p class="fb">${a==null?'':`<b>${a==d[2]?L('Doğru.','Correct.'):L('Yanlış.','Not quite.')}</b> ${L(d[3],d[4])}`}</p></li>`}).join('');
+  const k=Object.keys(S.dr),r=k.filter(i=>S.dr[i]==DR[i][2]).length;
+  $('ds').innerHTML=k.length?L(`${k.length}/12 cevaplandı, ${r} doğru.`,`${k.length}/12 answered, ${r} correct.`)+(k.length==12?` <button id="dz">${L('Baştan başla','Start again')}</button>`:''):L('12 işlem var. Dokun, hemen cevabı gör.','There are 12. Tap to see the answer straight away.');
+}
+
+const rows=(h,a)=>`<h3>${h}</h3>`+a.map(r=>`<div class="${r[2]||''}"><span>${r[0]}</span>${r[1]===''?'':`<span class="num">${r[1]<0?'('+N(r[1])+')':N(r[1])}</span>`}</div>`).join('');
+$('is').innerHTML=rows('Income statement<br><small>for the year ended, Year 1, £</small>',[['Revenue',30000],['Cost of sales',-10000],['Gross profit',20000,'s'],['Wages',-8200],['Rent',-4000],['Electricity',-1200],['Depreciation',-2000],['Operating profit (EBIT)',4600,'s'],['Finance cost',-600],['Profit before tax',4000,'s'],['Tax',-760],['Profit for the year',3240,'s k']]);
+$('bs').innerHTML=rows('Statement of financial position<br><small>as at the end of Year 1, £</small>',[['Non-current assets','','h'],['Equipment (8,000 − 2,000)',6000],['Current assets','','h'],['Inventory',2000],['Trade receivables',8000],['Prepayments',1000],['Cash',6300,'n'],['Total assets',23300,'s'],['Equity','','h'],['Share capital',10000],['Retained earnings',3240,'k'],['Non-current liabilities','','h'],['Loan',6000],['Current liabilities','','h'],['Trade payables, accruals, tax (3,000 + 300 + 760)',4060],['Total equity and liabilities',23300,'s']]);
+
+const AD=[['Accrual','Kullandın ama ödemedin: gider ve borç.','Used but not paid: an expense and a liability.','Elektrik £1,200, ödenen £900','Electricity £1,200, paid £900','Dr Electricity 300, Cr Accruals 300'],
+['Prepayment','Ödedin ama henüz kullanmadın: varlık.','Paid but not used yet: an asset.','15 ay için £5,000, bu yıla £4,000','£5,000 for 15 months, £4,000 for this year','Dr Prepayments 1,000, Cr Rent 1,000'],
+['Depreciation','Straight-line: (maliyet − kalıntı değer) ÷ ömür. Reducing balance: her yıl kalan defter değerinin sabit yüzdesi.','Straight-line: (cost − residual value) ÷ life. Reducing balance: a fixed % of the carrying amount each year.','£8,000 ÷ 4 = £2,000. %40 reducing balance olsaydı: £3,200, sonra £1,920','£8,000 ÷ 4 = £2,000. At 40% reducing balance: £3,200, then £1,920','Dr Depreciation expense, Cr Accumulated depreciation'],
+['Inventory','Cost of sales = açılış + alım − kapanış. Stok, maliyet ile net realisable value’dan düşük olanla değerlenir (IAS 2).','Cost of sales = opening + purchases − closing. Inventory is held at the lower of cost and net realisable value (IAS 2).','10 adet £2, 10 adet £3 alındı, 12 satıldı. FIFO: maliyet £26, stok £24. AVCO: £30 ve £20','Buy 10 at £2 and 10 at £3, sell 12. FIFO: cost £26, inventory £24. AVCO: £30 and £20','Dr Inventory (SOFP), Cr Cost of sales'],
+['Irrecoverable debts','Kesin batık alacak silinir. Şüpheli kısım için allowance ayrılır.','A debt that is certainly lost is written off. An allowance covers the doubtful part.','£500 silindi. Kalan £8,000 için %2 allowance = £160','£500 written off. 2% allowance on the remaining £8,000 = £160','Dr Irrecoverable debts expense, Cr Receivables (or Allowance)'],
+['Disposal','Kâr veya zarar = satış bedeli − defter değeri. Maliyetle karşılaştırma.','Gain or loss = proceeds − carrying amount. Do not compare with cost.','£1,300 − £1,000 = £300 kâr','£1,300 − £1,000 = £300 gain','Dr Cash 1,300, Cr Equipment (net) 1,000, Cr Gain 300'],
+['Provision','Üç şart birlikte: mevcut yükümlülük, muhtemel ödeme, güvenilir tahmin (IAS 37). Olası ama muhtemel değilse yalnızca dipnot.','All three: a present obligation, a probable payment, a reliable estimate (IAS 37). If only possible, disclose it in a note.','Kaybedilmesi muhtemel dava, tahmini £2,000','A court case likely to be lost, estimated at £2,000','Dr Expense 2,000, Cr Provision 2,000']];
+$('ad').innerHTML=AD.map(a=>`<li><h3>${a[0]}</h3><p>${L(a[1],a[2])}</p><p>${L(a[3],a[4])}</p><p class="e">${a[5]}</p></li>`).join('');
+
+const WF=[['Profit before tax',4000,'başlangıç noktası','the starting point'],['Depreciation',2000,'nakit çıkmadı, geri ekle','no cash left, add it back'],['Finance cost',600,'aşağıda ayrıca ödenecek, önce geri ekle','shown separately below, so add it back first'],['Increase in receivables',-8000,'satış yazıldı, para gelmedi','sales counted, money not received'],['Increase in inventory',-2000,'rafta bekleyen para','money sitting on the shelf'],['Increase in prepayments',-1000,'gelecek yıl için ödendi','paid for next year'],['Increase in payables',3000,'mal geldi, henüz ödenmedi','goods received, not paid yet'],['Increase in accruals',300,'elektrik kullanıldı, ödenmedi','electricity used, not paid'],['Cash generated from operations',-1100,'','','s'],['Interest paid',-600,'gerçekten ödenen','actually paid'],['Tax paid',0,'£760 gelecek yıl ödenecek','£760 will be paid next year'],['Net cash from operating activities',-1700,'','','s']];
+$('wf').innerHTML=WF.map(w=>{const x=Math.abs(w[1])/8000*66.6;return `<li class="${w[4]||''}"><span>${w[0]}${w[2]?`<br><span class="m">${L(w[2],w[3])}</span>`:''}</span><span class="num">${w[1]<0?'('+N(w[1])+')':N(w[1])}</span><span class="b" aria-hidden="true"><i class="${w[1]<0?'neg':''}" style="${w[1]<0?`right:33.4%;width:${x}%`:`left:66.6%;width:${x}%`}"></i></span></li>`}).join('');
+
+const RA=[['Gross margin','66.7%','66.7%','Gross profit ÷ revenue. Fiyat ve ürün maliyeti aynı kaldı.','Gross profit ÷ revenue. Price and product cost are unchanged.'],['Operating margin','15.3%','17.9%','Operating profit ÷ revenue. Sabit giderler satıştan yavaş büyüdü.','Operating profit ÷ revenue. Fixed costs grew more slowly than sales.'],['ROCE','23.9%','30.7%','Operating profit ÷ (equity + non-current liabilities). Yatırılan her £100’dan kazanılan.','Operating profit ÷ (equity + non-current liabilities). Earned on every £100 invested.'],['Current ratio','4.3','3.6','Current assets ÷ current liabilities. 1’in altı uyarı; çok yüksek olması da atıl para demek.','Current assets ÷ current liabilities. Below 1 is a warning; very high can mean idle money.'],['Quick ratio','3.8','3.2','(Current assets − inventory) ÷ current liabilities. Stok satılamazsa ne olur?','(Current assets − inventory) ÷ current liabilities. What if inventory cannot be sold?'],['Receivables days','243','193','Receivables ÷ credit sales × 365. Nakdin nerede takıldığını söyleyen oran.','Receivables ÷ credit sales × 365. The ratio that shows where the cash is stuck.'],['Inventory days','73','68','Inventory ÷ cost of sales × 365.','Inventory ÷ cost of sales × 365.'],['Payables days','91','98','Payables ÷ credit purchases × 365. Tedarikçinin verdiği bedava finansman.','Payables ÷ credit purchases × 365. Free finance from suppliers.'],['Cash conversion cycle','225','163','Receivables + inventory − payables days. Paranın işte kilitli kaldığı gün.','Receivables + inventory − payables days. How long money is locked in the business.'],['Gearing','31.2%','20.5%','Debt ÷ (debt + equity). Hocan debt ÷ equity kullanıyorsa onu yaz.','Debt ÷ (debt + equity). If your lecturer uses debt ÷ equity, use that.'],['Interest cover','7.7','15.0','Operating profit ÷ interest. Kâr faizi kaç kez karşılıyor?','Operating profit ÷ interest. How many times profit covers interest.']];
+$('ra').innerHTML=`<li><span>${L('Oran','Ratio')}</span><span class="num">${L('Yıl 1','Year 1')}</span><span class="num">${L('Yıl 2','Year 2')}</span></li>`+RA.map(r=>`<li><b>${r[0]}</b><span class="v">${r[1]}</span><span class="v">${r[2]}</span><span class="m">${L(r[3],r[4])}</span></li>`).join('');
+
+const tb=(h,a)=>`<thead><tr>${h.map((x,i)=>`<th class="${i?'num':''}">${x}</th>`).join('')}</tr></thead><tbody>`+a.map(r=>`<tr class="${r[3]||''}"><td>${r[0]}</td><td class="num">${N(r[1])}</td>${r[2]==null?'':`<td class="num">${N(r[2])}</td>`}</tr>`).join('')+'</tbody>';
+$('xb').innerHTML=tb(['Financial position, £','Year 2','Year 1'],[['Equipment (carrying amount)',9500,6000],['Inventory',2600,2000],['Trade receivables',9500,8000],['Prepayments',800,1000],['Cash',7690,6300],['Total assets',30090,23300,'s'],['Share capital',12000,10000],['Retained earnings',7410,3240],['Loan',5000,6000],['Trade payables',3900,3000],['Accruals',450,300],['Tax payable',1330,760],['Total equity and liabilities',30090,23300,'s']]);
+$('xi').innerHTML=`<thead><tr><th>Income statement, £</th><th class="num">Year 2</th></tr></thead><tbody>`+[['Revenue (credit sales 18,000)','42,000'],['Cost of sales','(14,000)'],['Gross profit','28,000','s'],['Wages, rent, electricity','(18,300)'],['Depreciation','(2,500)'],['Gain on disposal','300'],['Operating profit','7,500','s'],['Finance cost','(500)'],['Profit before tax','7,000','s'],['Tax','(1,330)'],['Profit for the year','5,670','s']].map(r=>`<tr class="${r[2]||''}"><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')+'</tbody>';
+
+const X=[['h','Operating activities'],['pbt','Profit before tax',7000,'Income statement’tan aynen.','Straight from the income statement.'],['dep','Depreciation',2500,'Nakit çıkışı yok, geri ekle.','No cash left, add it back.'],['gain','Gain on disposal',-300,'Kârda var ama nakdin tamamı (£1,300) investing’de. Çift saymamak için çıkar.','It is in profit, but all the cash (£1,300) belongs in investing. Deduct it to avoid counting twice.'],['fin','Finance cost',500,'Önce geri ekle, aşağıda ödeneni düş.','Add back first, then deduct what was paid below.'],['rec','Change in receivables',-1500,'9,500 − 8,000. Varlık arttı, nakit azaldı.','9,500 − 8,000. Asset up, cash down.'],['inv','Change in inventory',-600,'2,600 − 2,000. Varlık arttı, nakit azaldı.','2,600 − 2,000. Asset up, cash down.'],['pre','Change in prepayments',200,'800 − 1,000. Varlık azaldı, nakit arttı.','800 − 1,000. Asset down, cash up.'],['pay','Change in payables',900,'3,900 − 3,000. Borç arttı, nakit arttı.','3,900 − 3,000. Liability up, cash up.'],['acc','Change in accruals',150,'450 − 300. Borç arttı, nakit arttı.','450 − 300. Liability up, cash up.'],['cgo','Cash generated from operations',8850,'Üstteki satırların toplamı.','The sum of the lines above.',1],['ip','Interest paid',-500,'Tamamı ödendi (not 3).','Paid in full (note 3).'],['tp','Tax paid',-760,'760 + 1,330 − ödenen = 1,330. Yani geçen yılın vergisi.','760 + 1,330 − paid = 1,330. So it is last year’s tax.'],['cfo','Net cash from operating',7590,'8,850 − 500 − 760.','8,850 − 500 − 760.',1],['h','Investing activities'],['ppe','Purchase of equipment',-7000,'6,000 + alım − 2,500 − 1,000 = 9,500.','6,000 + additions − 2,500 − 1,000 = 9,500.'],['pro','Proceeds from disposal',1300,'Kazanılan £300 değil, gelen paranın tamamı.','All the money received, not the £300 gain.'],['cfi','Net cash from investing',-5700,'−7,000 + 1,300.','−7,000 + 1,300.',1],['h','Financing activities'],['shs','Issue of shares',2000,'12,000 − 10,000.','12,000 − 10,000.'],['ln','Repayment of loan',-1000,'5,000 − 6,000.','5,000 − 6,000.'],['div','Dividend paid',-1500,'3,240 + 5,670 − temettü = 7,410.','3,240 + 5,670 − dividend = 7,410.'],['cff','Net cash from financing',-500,'2,000 − 1,000 − 1,500.','2,000 − 1,000 − 1,500.',1],['h','Cash'],['net','Net change in cash',1390,'7,590 − 5,700 − 500.','7,590 − 5,700 − 500.',1],['op','Opening cash',6300,'Yıl 1 bilançosundan.','From the Year 1 balance sheet.'],['cl','Closing cash',7690,'Yıl 2 bilançosuyla aynı olmalı. Değilse bir satırda hata var.','Must match the Year 2 balance sheet. If not, one line is wrong.',1]],XL=X.filter(x=>x[0]!='h');
+$('xf').innerHTML=X.map(x=>x[0]=='h'?`<div class="h">${x[1]}</div>`:`<div class="xr ${x[5]?'s':''}"><label for="x-${x[0]}">${x[1]}</label><button type="button" data-s="${x[0]}" aria-label="${x[1]}: sign">+</button><input id="x-${x[0]}" inputmode="numeric" autocomplete="off"><p id="f-${x[0]}"></p></div>`).join('');
+const xs=k=>S.x[k]||(S.x[k]={s:1,v:''}),sgn=k=>{const b=document.querySelector(`[data-s="${k}"]`);b.textContent=xs(k).s<0?'−':'+'};
+function xload(){XL.forEach(x=>{$('x-'+x[0]).value=xs(x[0]).v;sgn(x[0]);$('f-'+x[0]).innerHTML=''});$('xm').textContent=''}
+function xcheck(){let r=0,n=0;XL.forEach(x=>{const s=xs(x[0]),f=$('f-'+x[0]),v=parseInt(String(s.v).replace(/[^\d]/g,''),10);if(isNaN(v)){f.innerHTML='';return}n++;const a=v*s.s;if(a===x[2]){r++;f.innerHTML=`<span class="good">${L('Doğru.','Correct.')}</span>`}else f.innerHTML=`<span class="bad">${v===Math.abs(x[2])?L('Tutar doğru, işaret ters.','Right amount, wrong sign.'):L('Yanlış.','Not quite.')}</span> ${L(x[3],x[4])}`});
+  $('xm').innerHTML=n?L(`${n} satır dolduruldu, ${r} doğru (toplam ${XL.length}).`,`${n} lines filled, ${r} correct (of ${XL.length}).`):L('Önce en az bir satır doldur.','Fill in at least one line first.')}
+
+const Q=[
+['A company makes a £5,000 sale on credit in December. Ignoring cost of sales, what happens in December?',['Revenue rises by £5,000 and cash is unchanged','Cash rises by £5,000 and revenue is unchanged','Revenue and cash both rise by £5,000','Nothing until the customer pays'],'Gelir hak edildiğinde yazılır, tahsil edildiğinde değil.','Revenue counts when it is earned, not when it is collected.','fark'],
+['Which item is added back to profit under the indirect method?',['Depreciation','Purchase of equipment','Dividends paid','An increase in receivables'],'Kârı düşürdü ama nakit çıkarmadı.','It reduced profit without using cash.','cashflow'],
+['Receivables rise from £8,000 to £9,500. What goes in the operating section?',['−£1,500','+£1,500','−£9,500','+£9,500'],'Varlık arttı, nakit azaldı. Yalnızca değişim yazılır.','Asset up, cash down. Only the change is shown.','cashflow'],
+['A company receives a £6,000 bank loan. What is the effect?',['A financing inflow with no effect on profit','A financing inflow that raises profit by £6,000','An operating inflow with no effect on profit','An investing inflow with no effect on profit'],'Borç gelir değildir; ortaklar ve bankalarla ilişki financing’dir.','Debt is not income; dealings with lenders are financing.','cashflow'],
+['Rent of £6,000 for 12 months is paid on 1 October. The year ends on 31 December. What is recorded?',['£1,500 expense and £4,500 prepayment','£4,500 expense and £1,500 prepayment','£6,000 expense and no prepayment','£1,500 expense and £4,500 accrual'],'Ekim, kasım, aralık: 3 × £500 kullanıldı.','October, November, December: 3 × £500 has been used.','duzeltme'],
+['A machine costs £20,000, has a residual value of £2,000 and a life of 6 years. Annual straight-line depreciation?',['£3,000','£3,333','£3,667','£2,000'],'(20,000 − 2,000) ÷ 6.','(20,000 − 2,000) ÷ 6.','duzeltme'],
+['A £16,000 asset is depreciated at 25% reducing balance. What is the charge in year 2?',['£3,000','£4,000','£2,250','£8,000'],'Yıl 1: 4,000. Kalan 12,000 × %25.','Year 1: 4,000. The remaining 12,000 × 25%.','duzeltme'],
+['Tax payable was £760 at the start and £900 at the end. The charge for the year was £1,330. How much tax was paid?',['£1,190','£1,330','£1,470','£760'],'760 + 1,330 − ödenen = 900.','760 + 1,330 − paid = 900.','cashflow'],
+['Inventory cost £800 and can be sold for a net £650. At what value is it shown?',['£650','£800','£725','£150'],'IAS 2: maliyet ile net realisable value’dan düşük olan.','IAS 2: the lower of cost and net realisable value.','duzeltme'],
+['What is the double entry for paying a supplier you already owe?',['Dr Trade payables, Cr Cash','Dr Cash, Cr Trade payables','Dr Purchases, Cr Cash','Dr Trade payables, Cr Purchases'],'Borç azalır (debit), nakit azalır (credit).','The liability falls (debit) and cash falls (credit).','kayit'],
+['Equipment with a carrying amount of £1,000 is sold for £1,300. How does the cash flow statement show it?',['−£300 in operating, +£1,300 in investing','+£300 in operating, +£1,300 in investing','+£300 in investing only','−£1,000 in operating, +£1,300 in investing'],'Kazanç kârdan çıkarılır, paranın tamamı investing’e yazılır.','The gain comes out of profit and the full receipt goes to investing.','cashflow'],
+['Current assets are £17,300 and current liabilities £4,060. What is the current ratio?',['4.3','0.2','3.3','13.2'],'17,300 ÷ 4,060 = 4.26.','17,300 ÷ 4,060 = 4.26.','oran'],
+['Operating profit is £4,600 and interest is £600. What is interest cover?',['7.7 times','6.7 times','0.13 times','8.7 times'],'4,600 ÷ 600. Bank of England 2.5’in altını düşük sayıyor.','4,600 ÷ 600. The Bank of England treats below 2.5 as low.','oran'],
+['Which of these reduces cash but not profit?',['Repaying loan principal','Paying this month’s wages','Charging depreciation','Writing off a bad debt'],'Ana para geri ödemesi borcu azaltır, gider değildir.','Repaying principal reduces a liability; it is not an expense.','fark'],
+['A bank lends you £100 by crediting your account. What happens on the bank’s balance sheet?',['Assets and liabilities both rise by £100','Assets rise by £100 and liabilities fall by £100','Only assets rise by £100','Assets and liabilities are both unchanged'],'Kredi bankanın varlığı, mevduatın bankanın borcu.','The loan is the bank’s asset and your deposit is its liability.','kayit'],
+['Fixed costs are £15,400, price is £3 and variable cost is £1 per unit. What is break-even?',['7,700 units','5,133 units','15,400 units','3,850 units'],'15,400 ÷ (3 − 1).','15,400 ÷ (3 − 1).','oran']];
+const SEC={fark:['Kâr ve nakit','Profit vs cash'],kayit:['Çift taraflı kayıt','Double entry'],duzeltme:['Düzeltmeler','Adjustments'],cashflow:['Cash flow','Cash flow'],oran:['Oranlar','Ratios']};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const newQ=()=>({l:Q.map((_,i)=>i),m:[]});
+let order=null,picked=null;
+function quiz(){
+  const q=S.q,done=Q.length-new Set(q.l).size,bar=`<div class="pg" aria-hidden="true"><i style="width:${done/Q.length*100}%"></i></div>`;
+  if(!q.l.length){const t=[...new Set(q.m.map(i=>Q[i][4]))];
+    $('qz').innerHTML=bar+`<h3>${L(`İlk denemede ${Q.length-q.m.length}/${Q.length} doğru`,`${Q.length-q.m.length}/${Q.length} right first time`)}</h3><p>${t.length?L('Şu bölümlere geri dön: ','Go back to: ')+t.map(s=>`<a href="#${s}">${L(...SEC[s])}</a>`).join(', '):L('Hiç hata yok. Üç gün sonra bir kez daha çöz.','No mistakes. Take it once more in three days.')}</p><div><button class="main" id="qa">${L('Testi yeniden çöz','Take the quiz again')}</button></div>`;return}
+  const i=q.l[0],c=Q[i];if(!order)order=mix([0,1,2,3]);
+  $('qz').innerHTML=bar+`<small>${L(`${done}/${Q.length} tamamlandı`,`${done}/${Q.length} done`)}</small><h3 lang="en">${c[0]}</h3><div class="o" lang="en">${order.map(j=>`<button data-o="${j}" ${picked!=null?'disabled':''} class="${picked!=null&&!j?'ok':picked===j?'no':''}">${c[1][j]}</button>`).join('')}</div><div aria-live="polite">${picked==null?'':`<p><b>${picked?L('Yanlış, sonra tekrar gelecek.','Not quite, it will come back later.'):L('Doğru.','Correct.')}</b> ${L(c[2],c[3])}</p>`}</div>${picked==null?'':`<div><button class="main" id="qn">${L('Sonraki soru','Next question')}</button></div>`}`;
+}
+
+const GL=[['Income statement','Profit and loss account','Gelir tablosu'],['Statement of financial position','Balance sheet','Bilanço'],['Revenue','Turnover, sales','Hasılat'],['Cost of sales','Cost of goods sold','Satışların maliyeti'],['Operating profit','EBIT','Faaliyet kârı'],['Inventory','Stock','Stok'],['Trade receivables','Debtors','Ticari alacaklar'],['Trade payables','Creditors','Ticari borçlar'],['Non-current assets','Fixed assets','Duran varlıklar'],['Current assets','','Dönen varlıklar'],['Carrying amount','Net book value','Defter değeri'],['Accrual','Accrued expense','Tahakkuk eden gider'],['Prepayment','Prepaid expense','Peşin ödenen gider'],['Depreciation','','Amortisman (maddi varlık)'],['Amortisation','','İtfa (maddi olmayan varlık)'],['Irrecoverable debt','Bad debt','Değersiz alacak'],['Provision','','Karşılık'],['Equity','Shareholders’ funds','Özkaynaklar'],['Retained earnings','Retained profit','Geçmiş yıllar kârları'],['Trial balance','','Mizan'],['Double entry','','Çift taraflı kayıt'],['Working capital','','İşletme sermayesi'],['Gearing','Leverage','Borçluluk oranı'],['Goodwill','','Şerefiye']];
+$('gl').innerHTML=`<thead><tr><th>IFRS</th><th>${L('Diğer adı','Also called')}</th><th>Türkçe</th></tr></thead><tbody>`+GL.map(g=>`<tr><td><b>${g[0]}</b></td><td>${g[1]}</td><td>${g[2]}</td></tr>`).join('')+'</tbody>';
+
+const SRC=[['Oxford University Press: Introduction to Accounting','https://learninglink.oup.com/access/scott-i2a2e-student-resources','Ücretsiz test soruları ve bölüm sonu çözümleri. Cash flow için 6. bölüm.','Free self-test questions and end-of-chapter solutions. Chapter 6 for cash flow.'],['Open University: Fundamentals of accounting','https://www.open.edu/openlearn/money-business/fundamentals-accounting','Dört haftalık ücretsiz kurs. Sıfırdan başlayan için en iyi ikinci kaynak.','A free four-week course. The best second source for a beginner.'],['ACCA: Cash flow statements','https://www.accaglobal.com/uk/en/student/exam-support-resources/fundamentals-exams-study-resources/f3/technical-articles/cashflow-statements.html','Indirect ve direct method, vergi, PPE ve temettü hesapları.','Indirect and direct methods, with tax, PPE and dividend workings.'],['IFRS Foundation: IAS 7','https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/','Nakit akış tablosunun resmî standardı.','The official standard for the cash flow statement.'],['KPMG: IFRS 18 and the cash flow statement','https://kpmg.com/us/en/articles/2026/ifrs-18-changes-statement-cash-flows.html','2027 değişikliği: yeni başlangıç noktası, faiz ve temettünün yeri.','The 2027 change: the new starting point, and where interest and dividends go.'],['Bank of England: How is money created?','https://www.bankofengland.co.uk/explainers/how-is-money-created','£100 kredi örneği.','The £100 loan example.'],['Bank of England: How vulnerable are UK companies to higher interest rates?','https://www.bankofengland.co.uk/bank-overground/2023/how-vulnerable-are-uk-companies-to-higher-interest-rates','Interest cover’ın tanımı ve 2.5 eşiği (2023).','The definition of interest cover and the 2.5 threshold (2023).'],['House of Commons Library: Carillion collapse','https://commonslibrary.parliament.uk/carillion-collapse-what-went-wrong/','Kârın neden nakde dönmediği.','Why profit did not turn into cash.'],['UK Parliament: written evidence LCC0043','https://committees.parliament.uk/writtenevidence/92252/html/','Carillion’ın 2012–2016 kâr, nakit ve dağıtım rakamları.','Carillion’s profit, cash and distributions for 2012–2016.'],['FRC: changes to FRS 102','https://www.frc.org.uk/news-and-events/news/2026/09/frc-issues-reminder-of-significant-change-now-effective-in-uk-gaap/','Dersin UK GAAP kullanıyorsa: 2026’da kira ve hasılat kuralları değişti.','If your course uses UK GAAP: lease and revenue rules changed in 2026.'],['Dunlosky et al.: effective learning techniques','https://www.psychologicalscience.org/journals/pspi/1529100612453266/','Çalışma planının dayanağı.','The basis for the study plan.']];
+$('src').innerHTML=SRC.map(s=>`<li><a href="${s[1]}">${s[0]}</a><span>${L(s[2],s[3])}</span></li>`).join('');
+
+function start(d){
+  try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S={...S,...s}}catch{}
+  if(d&&d.step)S={...S,...d};
+  if(!S.q||!S.q.l)S.q=newQ();if(!(S.step>=1&&S.step<=14))S.step=5;
+  lang();machine();drill();xload();quiz();PLAN.forEach((_,i)=>$('p'+i).checked=!!S.plan[i]);
+}
+const go=n=>{S.step=Math.min(14,Math.max(1,n));machine();save()};
+$('prev').onclick=()=>go(S.step-1);$('next').onclick=()=>go(S.step+1);$('step').oninput=e=>go(+e.target.value);
+$('ltr').onclick=()=>{S.en=false;lang();save()};$('len').onclick=()=>{S.en=true;lang();save()};
+$('pl').onchange=e=>{S.plan[e.target.id.slice(1)]=e.target.checked;save()};
+$('fark').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='dz')S.dr={};else if(b.dataset.i)S.dr[b.dataset.i]=+b.dataset.j;else return;drill();save()};
+$('xf').onclick=e=>{const k=e.target.dataset.s;if(k){xs(k).s*=-1;sgn(k);save()}};
+$('xf').oninput=e=>{const k=e.target.id.slice(2);let v=e.target.value;if(/^\s*[-−(]/.test(v)&&xs(k).s>0){xs(k).s=-1;sgn(k)}xs(k).v=v.replace(/[^\d,]/g,'');save()};
+$('xc').onclick=xcheck;$('xr').onclick=()=>{S.x={};xload();save()};
+$('xs').onclick=()=>{XL.forEach(x=>{S.x[x[0]]={s:x[2]<0?-1:1,v:N(x[2])}});xload();XL.forEach(x=>$('f-'+x[0]).innerHTML=L(x[3],x[4]));save()};
+$('qz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=S.q;
+  if(b.dataset.o!=null){picked=+b.dataset.o;if(picked&&!q.m.includes(q.l[0]))q.m.push(q.l[0])}
+  else if(b.id=='qn'){const i=q.l.shift();if(picked)q.l.push(i);picked=order=null;save()}
+  else if(b.id=='qa'){S.q=newQ();picked=order=null;save()}
+  quiz();if(b.dataset.o!=null)$('qn')?.focus({preventScroll:true})};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>

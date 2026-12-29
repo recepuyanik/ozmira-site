@@ -21,7 +21,7 @@ a{color:inherit}:focus-visible{outline:2px solid var(--accent);outline-offset:4p
 .marka{display:inline-flex;gap:10px;align-items:center;min-height:44px;text-decoration:none;font-weight:600;letter-spacing:.12em}
 h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.04;margin:0}
 h1{font-size:clamp(44px,8vw,80px);margin-top:4vh}main>p{color:var(--mute);max-width:52ch;margin:14px 0 40px;font-size:19px}
-.is{display:grid;grid-template-columns:1.35fr 1fr;border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;background:#0b0f19}
+.is+.is{margin-top:26px}.is{display:grid;grid-template-columns:1.35fr 1fr;border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;background:#0b0f19}
 .is img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.23,1,.32,1)}.is:hover img{transform:scale(1.025)}.is figure{margin:0;overflow:hidden}
 .is div{padding:clamp(22px,3.4vw,38px);display:flex;flex-direction:column;gap:12px;justify-content:center;align-items:flex-start}
 .is h2{font-size:36px}.is p{margin:0;color:var(--mute)}
@@ -41,7 +41,11 @@ footer{color:var(--mute);font-size:15px;padding-block:44px}
     <figure><img src="/test/prenses-disci/kapak.jpg" width="1200" height="630" alt="Jarvis Prenses Dişçi: mercan zeminde 3B ağız şeması"></figure>
     <div><h2>Jarvis Prenses Dişçi</h2><p>Diş klinikleri için asistan. Bulguyu şemaya işler, randevu ve mesaj hazırlar, sabah raporu verir. Örnek verilerle çalışan tanıtım sürümü.</p><span class="ac">Dene</span></div>
   </a>
+  <a class="is" href="/test/muhasebe/">
+    <figure><img src="/test/muhasebe/kapak.jpg" width="1200" height="630" alt="Muhasebe sınav rehberi: pembe kâr ve yeşil nakit sütunları"></figure>
+    <div><h2>Muhasebe sınav rehberi</h2><p>Finans öğrencileri için 5 konu anlatım videosu, interaktif örnekler, çözümlü sınav sorusu ve PDF çalışma kitabı. Türkçe ve İngilizce.</p><span class="ac">Dene</span></div>
+  </a>
 </main>
-<footer>Buradaki hasta ve klinik bilgileri örnektir. Gerçek kişisel bilgi yazma. <a href="/tr/#yaz">Bize yaz</a></footer>
+<footer>Buradaki hasta, klinik ve şirket bilgileri örnektir. Gerçek kişisel bilgi yazma. <a href="/tr/#yaz">Bize yaz</a></footer>
 </body>
 </html>
