@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jarvis Prenses Dişçi</title>
+<title>Jarvis Dişçi</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Diş klinikleri için sesli asistan prototipi. Örnek verilerle çalışan tanıtım sürümü.">
-<meta property="og:title" content="Jarvis Prenses Dişçi">
+<meta property="og:title" content="Jarvis Dişçi">
 <meta property="og:description" content="Diş klinikleri için asistan. Sabah raporunu izle, hazır önerilerle dene.">
-<meta property="og:image" content="https://ozmira.app/test/prenses-disci/kapak.jpg">
-<meta property="og:url" content="https://ozmira.app/test/prenses-disci/">
+<meta property="og:image" content="https://ozmira.app/test/jarvis-disci/kapak.jpg">
+<meta property="og:url" content="https://ozmira.app/test/jarvis-disci/">
 <meta property="og:type" content="website">
-<style>@font-face{font-family:"Albert Sans";font-weight:100 900;font-display:swap;src:url(/test/prenses-disci/albert-sans-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
-@font-face{font-family:"Albert Sans";font-weight:100 900;font-display:swap;src:url(/test/prenses-disci/albert-sans-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02AF}</style>
+<style>@font-face{font-family:"Albert Sans";font-weight:100 900;font-display:swap;src:url(/test/jarvis-disci/albert-sans-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:"Albert Sans";font-weight:100 900;font-display:swap;src:url(/test/jarvis-disci/albert-sans-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02AF}</style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1a0e12);--ink:light-dark(#26121a,#fbeeea);--soft:light-dark(#6d545c,#c9aeb2);--line:light-dark(#eadcdc,#432a31);--tint:light-dark(#fbeeec,#2a171d);
 --gum:light-dark(#ee7a70,#9c3a38);--gumink:light-dark(#2b0c10,#fff3ef);--gumline:light-dark(#c9554d,#c4605a);--steel:light-dark(#0d5568,#7fd0e4);--onsteel:light-dark(#fff,#06222b);--ivory:#fffaf0}
@@ -39,7 +39,7 @@ header h1{font-size:24px;font-weight:700;line-height:1;margin-right:auto}
 .mod button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </style>
 <header>
-  <h1>Jarvis Prenses Dişçi</h1>
+  <h1>Jarvis Dişçi</h1>
   <button id="bekleyen" hidden></button><button id="rap-ac" class="ana">Sabah raporu</button>
   <div class="mod" role="group" aria-label="Kim konuşuyor">
     <button id="m-klinik" aria-pressed="true">Klinik</button><button id="m-hasta" aria-pressed="false">Hasta hattı</button>
@@ -155,7 +155,7 @@ textarea{flex:1;resize:none;height:52px;padding:13px 14px;border:1px solid var(-
   <div><h3>Hasta hattı kayıt göremez</h3><p>O modda hasta dosyasına erişen araç hiç yüklenmez. Yalnızca boş saatlere bakar ve talep iletir.</p></div>
 </div></section>
 
-<script src="/test/prenses-disci/three.min.js"></script>
+<script src="/test/jarvis-disci/three.min.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -229,7 +229,7 @@ hasta:[tBos,
  {name:'insana_aktar',description:'Acil durumu ya da cevaplanamayan soruyu klinikteki bir insana iletir.',inputSchema:sema({ozet:str,acil:{type:'boolean'}}),execute:({ozet,acil})=>{isEkle({tur:'aktar',metin:ozet,acil:!!acil});return{iletildi:true}}}]};
 
 const ortak=()=>`Bugün ${gunAd(S.gun)} (${S.gun}), saat ${new Date().toTimeString().slice(0,5)}. Hekimler: ${HEKIM.join(', ')}. Klinik pazar kapalı; 09:00-13:00 ve 14:00-18:00 açık. Yanıtın sesli okunabilir: en çok üç kısa cümle, düz metin, markdown ve emoji yok.`;
-const kural=()=>mod==='klinik'?`Sen Jarvis'sin, Prenses Dişçi adlı diş kliniğinin asistanısın. Hekim ve ön büroyla konuşuyorsun. Sakin, kısa ve ciddi konuş; konuşanın dilinde yanıtla.
+const kural=()=>mod==='klinik'?`Sen Jarvis'sin, Jarvis Dişçi adlı diş kliniğinin asistanısın. Hekim ve ön büroyla konuşuyorsun. Sakin, kısa ve ciddi konuş; konuşanın dilinde yanıtla.
 ${ortak()}
 Kurallar:
 - Kayıt değiştiren her araç yalnızca taslak üretir. "Taslağı hazırladım, onayını bekliyor" de; yapıldı ya da gönderildi deme.
@@ -239,7 +239,7 @@ Kurallar:
 - Bilgiyi araçlardan al, uydurma.
 Ekranda açık hasta: ${H(S.secili).ad}${H(S.secili).uyari?' (uyarı: '+H(S.secili).uyari+')':''}.${S.dis?' Seçili diş: '+S.dis+'.':''}
 Bekleyen taslaklar: ${isler().map(m=>baslik(m)).join('; ')||'yok'}.`
-:`Sen Prenses Dişçi adlı diş kliniğinin telefon ve mesaj hattındaki asistan Jarvis'sin. Karşındaki bir hasta ya da hasta adayı. Yapay zekâ asistanı olduğunu ilk yanıtında söyle, sorulursa asla insan olduğunu iddia etme. Karşındakinin dilinde, sıcak ve kısa konuş.
+:`Sen Jarvis Dişçi adlı diş kliniğinin telefon ve mesaj hattındaki asistan Jarvis'sin. Karşındaki bir hasta ya da hasta adayı. Yapay zekâ asistanı olduğunu ilk yanıtında söyle, sorulursa asla insan olduğunu iddia etme. Karşındakinin dilinde, sıcak ve kısa konuş.
 ${ortak()}
 Kurallar:
 - Hasta kayıtlarını göremezsin; başka hastalar hakkında hiçbir şey söyleme.
@@ -288,7 +288,7 @@ function disCiz(n,b,t){const o=YER[n],k=n%10,w=o.g/2,h=k>5?19:k>3?16:k===3?15:12
 const ONERI={klinik:['Bugün nasıl görünüyor?','46 okluzal dolgu düşmüş, işle','Mehmet Kaya için dikkat etmem gereken var mı?','James’e yarınki randevu için hatırlatma yaz','Zeynep’i yarın uygun bir saate taşı'],
 hasta:['Yarın için randevu alabilir miyim?','Hi, how much are veneers?','Çekimden sonra kanama durmuyor','Diş taşı temizliği ne kadar sürer?']};
 function karsilama(){
- if(mod==='hasta')return'Merhaba, ben Prenses Dişçi’nin yapay zekâ asistanı Jarvis. Randevu ya da bir soru için buradayım.';
+ if(mod==='hasta')return'Merhaba, ben Jarvis Dişçi’nin yapay zekâ asistanı Jarvis. Randevu ya da bir soru için buradayım.';
  const b=S.randevular.filter(r=>r.tarih===S.gun&&r.durum!=='iptal'),u=[...new Set(b.map(r=>r.hasta))].map(H).filter(h=>h?.uyari),az=S.stok.filter(s=>s[1]<s[3]);
  return`Bugün ${b.length} randevu var, ilki ${b.map(r=>r.saat).sort()[0]}. Dikkat: ${u.map(h=>h.ad+', '+h.uyari.toLocaleLowerCase('tr')).join('; ')}. Alt sınırın altındaki stok: ${az.map(s=>s[0]).join(', ')}.`}
 
@@ -368,7 +368,7 @@ function demoKlinik(m,T){
  const sec=gelecek.find(r=>t&&r.tarih===t)||gelecek[0];
  if(/mesaj|hatırlat|teyit/.test(q)){
   if(!sec)return h.ad+' için ileri tarihli randevu yok, bu yüzden hatırlatma hazırlamadım.';
-  T('mesaj_taslagi',{hasta:h.ad,metin:h.dil==='İngilizce'?`Hi ${h.ad.split(' ')[0]}, this is Prenses Dişçi. A reminder of your appointment on ${yerel(sec.tarih).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} at ${sec.saat}. Please reply to confirm.`:`Merhaba ${h.ad}, Prenses Dişçi'den yazıyoruz. ${gunAd(sec.tarih)} saat ${sec.saat} randevunuzu hatırlatırız. Gelecekseniz bu mesajı yanıtlamanız yeterli.`});
+  T('mesaj_taslagi',{hasta:h.ad,metin:h.dil==='İngilizce'?`Hi ${h.ad.split(' ')[0]}, this is Jarvis Dişçi. A reminder of your appointment on ${yerel(sec.tarih).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} at ${sec.saat}. Please reply to confirm.`:`Merhaba ${h.ad}, Jarvis Dişçi'den yazıyoruz. ${gunAd(sec.tarih)} saat ${sec.saat} randevunuzu hatırlatırız. Gelecekseniz bu mesajı yanıtlamanız yeterli.`});
   return`${h.ad} için mesaj taslağını hazırladım, onayını bekliyor.`}
  if(/iptal/.test(q)){if(!sec)return h.ad+' için iptal edilecek randevu yok.';T('randevu',{eylem:'iptal',randevu_id:sec.id});return`${h.ad}, ${gunAd(sec.tarih)} ${sec.saat} randevusu için iptal taslağı hazır.`}
  if(/taşı|ertele|kaydır/.test(q)){if(!sec)return h.ad+' için taşınacak randevu yok.';const y=t||gunEk(yerel(gunEk(1)).getDay()?1:2),b=s||bosluk({tarih:y,sure:sec.sure,hekim:sec.hekim}).bos[0]?.saat;if(!b)return'O gün boşluk yok, başka bir gün söyle.';T('randevu',{eylem:'tasi',randevu_id:sec.id,tarih:y,saat:b});return`${h.ad} için ${gunAd(y)} saat ${b} taslağını hazırladım, onayını bekliyor.`}
